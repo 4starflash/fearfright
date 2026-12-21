@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum PlayerState { Idle, Moving, Casting, Dead }
+public enum PlayerState { Idle, Moving, Dead }
 
 public class PlayerBattleController : MonoBehaviour
 {
@@ -43,11 +43,11 @@ public class PlayerBattleController : MonoBehaviour
             m_movementInput.y = Input.GetAxisRaw("Vertical");
             m_movementInput = m_movementInput.normalized;
 
-            if (m_rb.velocity != Vector2.zero && m_playerData.currentState != PlayerState.Casting)
+            if (m_rb.velocity != Vector2.zero)
             {
                 SetCurrentState(PlayerState.Moving);
             }
-            else if (m_rb.velocity == Vector2.zero && m_playerData.currentState != PlayerState.Casting)
+            else if (m_rb.velocity == Vector2.zero)
             {
                 SetCurrentState(PlayerState.Idle);
             }
@@ -60,12 +60,6 @@ public class PlayerBattleController : MonoBehaviour
             else if (m_movementInput.x < 0 && !m_flipped)
             {
                 FlipPlayer();
-            }
-
-            // X to reflect or parry
-            if (Input.GetKeyDown(KeyCode.X) && m_playerData.currentState != PlayerState.Casting)
-            {
-                SetCurrentState(PlayerState.Casting);
             }
 
             // Z to shoot bullets
@@ -101,9 +95,6 @@ public class PlayerBattleController : MonoBehaviour
             case PlayerState.Moving:
                 m_anim.SetBool("move", true);
                 break;
-            case PlayerState.Casting:
-                m_anim.SetTrigger("cast");
-                break;
             case PlayerState.Dead:
                 PlayerDeath();
                 break;
@@ -135,33 +126,6 @@ public class PlayerBattleController : MonoBehaviour
     {
         GameObject bullet = Instantiate(m_Bullet, m_firepoint.position, Quaternion.identity);
     }
-
-    /*
-    private void ReflectBullets()
-    {
-        Collider2D[] bulletsInRange = Physics2D.OverlapCircleAll(transform.position, m_reflectRadius, m_reflectableLayer);
-
-        foreach (Collider2D hit in bulletsInRange)
-        {
-            Bullet bullet = hit.GetComponent<Bullet>();
-            Rigidbody2D rb = hit.GetComponent<Rigidbody2D>();
-
-            if (rb != null)
-            {
-                rb.velocity = Vector2.zero;
-
-                Vector2 direction = (rb.position - (Vector2)transform.position).normalized;
-
-                rb.AddForce(direction * m_reflectForce, ForceMode2D.Impulse);
-            }
-
-            if (bullet != null)
-            {
-                bullet.reflected = true;
-            }
-        }
-    }
-    */
 
     private void UpdateHealth(int value)
     {
@@ -211,11 +175,6 @@ public class PlayerBattleController : MonoBehaviour
         {
             UpdateHealth(10);
         }
-    }
-
-    private void ToggleUltHitbox()
-    {
-        m_ultHitbox.SetActive(!m_ultHitbox.activeSelf);
     }
 
     private void OnDrawGizmosSelected()
