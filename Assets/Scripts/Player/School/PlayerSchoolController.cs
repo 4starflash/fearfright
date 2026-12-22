@@ -117,6 +117,11 @@ public class PlayerSchoolController : MonoBehaviour
                 m_speakingNpcID = npcController.m_npcData.npcID;
             }
         }
+
+        if (collider.gameObject.CompareTag("Door"))
+        {
+            Locator.Instance.SceneChanger.LoadNextScene();
+        }
     }
 
     private void OnTriggerExit2D(Collider2D collider)

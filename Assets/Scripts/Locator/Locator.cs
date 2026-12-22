@@ -6,6 +6,7 @@ public class Locator : MonoBehaviour
 {
     public static Locator Instance { get; private set; }
     public DialogueActivator DialogueActivator { get; private set; }
+    public SceneChanger SceneChanger { get; private set; }
 
     private void Awake()
     {
@@ -16,7 +17,10 @@ public class Locator : MonoBehaviour
         }
         Instance = this;
 
-        GameObject gameManagerObject = GameObject.FindWithTag("UI");
-        DialogueActivator = gameManagerObject.GetComponent<DialogueActivator>();
+        GameObject DialogueActivatorObject = GameObject.FindWithTag("UI");
+        DialogueActivator = DialogueActivatorObject.GetComponent<DialogueActivator>();
+
+        GameObject SceneChangerObject = GameObject.FindWithTag("GameController");
+        SceneChanger = SceneChangerObject.GetComponent<SceneChanger>();
     }
 }
