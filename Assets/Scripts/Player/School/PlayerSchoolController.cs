@@ -15,6 +15,8 @@ public class PlayerSchoolController : MonoBehaviour
     private bool m_flipped;
     private bool m_canTalk;
 
+    private int m_speakingNpcID;
+
     private void Start()
     {
         SetCurrentState(PlayerSchoolState.Idle);
@@ -62,7 +64,7 @@ public class PlayerSchoolController : MonoBehaviour
                 if (Input.GetKeyDown(KeyCode.Z))
                 {
                     SetCurrentState(PlayerSchoolState.Talking);
-                    Locator.Instance.DialogueActivator.ActivateDialogue();
+                    Locator.Instance.DialogueActivator.ActivateDialogue(m_speakingNpcID);
                     m_canTalk = false;
                 }
             }
@@ -109,6 +111,11 @@ public class PlayerSchoolController : MonoBehaviour
         if (collider.gameObject.CompareTag("Npc"))
         {
             m_canTalk = true;
+
+            if (collider.TryGetComponent<NpcController>(out NpcController npcController))
+            {
+                m_speakingNpcID = npcController.m_npcData.npcID;
+            }
         }
     }
 
