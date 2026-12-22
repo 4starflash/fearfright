@@ -9,6 +9,7 @@ TagManager:
   - PlayerAbility
   - DamageSource
   - Npc
+  - UI
   layers:
   - Default
   - TransparentFX

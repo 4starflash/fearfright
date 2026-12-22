@@ -6,6 +6,10 @@ using UnityEngine.UI;
 public class DialogueTemplate : MonoBehaviour
 {
     public bool Finished { get; private set; }
+    protected virtual void OnDisable()
+    {
+        Finished = false;
+    }
 
     protected IEnumerator TypeText(string input, Text textHolder, float delay, float pause)
     {
@@ -16,7 +20,7 @@ public class DialogueTemplate : MonoBehaviour
             yield return new WaitForSeconds(delay);
         }
 
-        yield return new WaitUntil(() => (Input.GetKeyDown(KeyCode.Z) || Input.GetKeyDown(KeyCode.JoystickButton1)));
+        yield return new WaitUntil(() => (Input.GetKeyDown(KeyCode.Z)));
         Finished = true;
 
     }

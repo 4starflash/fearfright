@@ -1,17 +1,20 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class DialogueController : MonoBehaviour
 {
-    private void Awake()
+    public static Action<PlayerSchoolState> OnEndDialogue;
+
+    private void OnEnable()
     {
         StartCoroutine(DialogueSequence());
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.X) || Input.GetKeyDown(KeyCode.JoystickButton0))
+        if (Input.GetKeyDown(KeyCode.X))
         {
             EndDialogue();
         }
@@ -24,9 +27,11 @@ public class DialogueController : MonoBehaviour
             Deactivate();
             transform.GetChild(i).gameObject.SetActive(true);
             yield return new WaitUntil(() => transform.GetChild(i).GetComponent<DialogueShow>().Finished);
+            Debug.Log("End line");
         }
 
         EndDialogue();
+        Debug.Log("End talk");
 
     }
 
@@ -41,5 +46,6 @@ public class DialogueController : MonoBehaviour
     private void EndDialogue()
     {
         gameObject.SetActive(false);
+        OnEndDialogue?.Invoke(PlayerSchoolState.Idle);
     }
 }

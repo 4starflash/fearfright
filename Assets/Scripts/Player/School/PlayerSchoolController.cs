@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public enum PlayerSchoolState { Idle, Moving, Talking }
@@ -12,10 +13,21 @@ public class PlayerSchoolController : MonoBehaviour
 
     private Vector2 m_movementInput;
     private bool m_flipped;
+    private bool m_canTalk;
 
     private void Start()
     {
         SetCurrentState(PlayerSchoolState.Idle);
+    }
+
+    private void OnEnable()
+    {
+        DialogueController.OnEndDialogue += SetCurrentState;
+    }
+
+    private void OnDisable()
+    {
+        DialogueController.OnEndDialogue -= SetCurrentState;
     }
 
     private void Update()
@@ -43,6 +55,16 @@ public class PlayerSchoolController : MonoBehaviour
             else if (m_movementInput.x < 0 && !m_flipped)
             {
                 FlipPlayer();
+            }
+
+            if(m_canTalk == true)
+            {
+                if (Input.GetKeyDown(KeyCode.Z))
+                {
+                    SetCurrentState(PlayerSchoolState.Talking);
+                    Locator.Instance.DialogueActivator.ActivateDialogue();
+                    m_canTalk = false;
+                }
             }
         }
     }
@@ -86,7 +108,15 @@ public class PlayerSchoolController : MonoBehaviour
     {
         if (collider.gameObject.CompareTag("Npc"))
         {
-            SetCurrentState(PlayerSchoolState.Talking);
+            m_canTalk = true;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collider)
+    {
+        if (collider.gameObject.CompareTag("Npc"))
+        {
+            m_canTalk = false;
         }
     }
 }

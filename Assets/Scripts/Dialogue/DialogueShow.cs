@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class DialogueShow : DialogueTemplate
 {
-    private Text textHolder;
+    private Text m_textHolder;
 
     [Header("Text Options")]
     [SerializeField] private string m_dialogue;
@@ -21,16 +21,23 @@ public class DialogueShow : DialogueTemplate
 
     private void Awake()
     {
-        textHolder = GetComponent<Text>();
-        textHolder.text = "";
+        m_textHolder = GetComponent<Text>();
+        m_textHolder.text = "";
 
         m_imageHolder.sprite = m_characterSprite;
         m_imageHolder.preserveAspect = true;
     }
 
-    private void Start()
+    private void OnEnable()
     {
-        StartCoroutine(TypeText(m_dialogue, textHolder, m_delay, m_pause));
+        StartCoroutine(TypeText(m_dialogue, m_textHolder, m_delay, m_pause));
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        m_textHolder = GetComponent<Text>();
+        m_textHolder.text = "";
     }
 
 }
