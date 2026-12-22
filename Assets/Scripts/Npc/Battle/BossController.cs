@@ -1,8 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using System;
+using System.Xml.Linq;
 using Unity.VisualScripting;
+using UnityEngine;
 
 public enum BossState { Alive, Dead}
 
@@ -16,7 +17,12 @@ public abstract class BossController : MonoBehaviour
     [Header("Boss References")]
     [SerializeField] protected Transform m_target;
 
-    protected void Start()
+    [Header("Boss Shooter")]
+    [SerializeField] protected GameObject[] m_bossShooter;
+
+    protected float m_currentHealthRatio;
+
+    protected virtual void Start()
     {
         SetCurrentState(BossState.Alive);
         m_bossData.currentHealth = m_bossData.maxHealth;
@@ -24,6 +30,8 @@ public abstract class BossController : MonoBehaviour
 
     protected void SetCurrentState(BossState state)
     {
+        m_bossData.currentState = state;
+
         switch (m_bossData.currentState)
         {
             case BossState.Alive:
@@ -38,7 +46,7 @@ public abstract class BossController : MonoBehaviour
     protected abstract void AliveBehavior();
     protected abstract void DeadBehavior();
 
-    private void UpdateHealth(int value)
+    protected virtual void UpdateHealth(int value)
     {
         if (m_bossData.currentHealth - value < 0)
         {
@@ -49,12 +57,23 @@ public abstract class BossController : MonoBehaviour
             m_bossData.currentHealth -= value;
         }
 
-        float currentRatio = m_bossData.currentHealth / m_bossData.maxHealth;
-        //OnHealthChange?.Invoke(currentRatio);
+        m_currentHealthRatio = m_bossData.currentHealth / m_bossData.maxHealth;
+        //OnHealthChange?.Invoke(m_currentHealthRatio);
 
-        if(m_bossData.currentHealth <= 0)
+        if (m_bossData.currentHealth <= 0)
         {
             SetCurrentState(BossState.Dead);
+        }
+    }
+
+    protected virtual void ActivateShooter(int targetIndex)
+    {
+        for (int i = 0; i < m_bossShooter.Length; i++)
+        {
+            if (m_bossShooter[i] != null)
+            {
+                m_bossShooter[i].SetActive(i == targetIndex);
+            }
         }
     }
 
