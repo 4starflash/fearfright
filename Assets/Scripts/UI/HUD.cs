@@ -14,7 +14,7 @@ public class HUD : MonoBehaviour
         PlayerAbilities.OnEnergyChange += UpdateEnergyBar;
     }
 
-    private void Disable()
+    private void OnDisable()
     {
         PlayerBattleController.OnHealthChange -= UpdateHealthBar;
         PlayerAbilities.OnEnergyChange -= UpdateEnergyBar;

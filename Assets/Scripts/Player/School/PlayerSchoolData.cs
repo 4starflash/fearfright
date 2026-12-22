@@ -1,18 +1,17 @@
+using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 
-public class PlayerSchoolData : MonoBehaviour
+[CreateAssetMenu(fileName = "PlayerSchoolData", menuName = "Scriptable Objects/PlayerSchoolData")]
+public class PlayerSchoolData : ScriptableObject
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    [SerializeField] private float m_playerSpeed;
+    public float playerSpeed { get { return m_playerSpeed; } }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [SerializeField] private string[] m_equippedAbilities;
+    public string[] equippedAbilities { get { return m_equippedAbilities; } }
+
+    [ReadOnly][SerializeField] private PlayerSchoolState m_currentState;
+    public PlayerSchoolState currentState { get { return m_currentState; } set { m_currentState = value; } }
+
 }
