@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -10,12 +11,11 @@ public class PlayerAbilities : MonoBehaviour
     [SerializeField] private PlayerBattleData m_playerData;
     [SerializeField] private GameObject m_abilityOptions;
 
-    private bool m_canCast;
+    public static Action<float> OnEnergyChange;
 
     private void Start()
     {
         m_abilityOptions.SetActive(false);
-        m_canCast = true;
     }
     private void Update()
     {
@@ -39,14 +39,12 @@ public class PlayerAbilities : MonoBehaviour
     private void ShowAbilityOptions()
     {
         m_abilityOptions.SetActive(true);
-        m_canCast = true;
     }
 
     //Hide ability UI
     private void HideAbilityOptions()
     {
         m_abilityOptions.SetActive(false);
-        m_canCast = false;
     }
 
     //Select ability using arrow key input while X is held down
@@ -95,23 +93,42 @@ public class PlayerAbilities : MonoBehaviour
         HideAbilityOptions();
     }
 
+    private void UpdateEnergy(float value)
+    {
+        if (m_playerData.currentEnergy + value > m_playerData.maxEnergy)
+        {
+            m_playerData.currentEnergy = m_playerData.maxEnergy;
+        }
+        else
+        {
+            m_playerData.currentEnergy += value;
+        }
+
+        float currentRatio = m_playerData.currentEnergy / m_playerData.maxEnergy;
+        OnEnergyChange?.Invoke(currentRatio);
+    }
+
     public void AbilityFlammable()
     {
         Debug.Log("Fire attack!");
+        UpdateEnergy(-10);
     }
 
     public void AbilityExplosive()
     {
         Debug.Log("Bomb attack!");
+        UpdateEnergy(-50);
     }
 
     public void AbilityHighVoltage()
     {
         Debug.Log("Lightning attack!");
+        UpdateEnergy(-15);
     }
 
     public void AbilityLowTemperature()
     {
         Debug.Log("Ice attack!");
+        UpdateEnergy(-25);
     }
 }

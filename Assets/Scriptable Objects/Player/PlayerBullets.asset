@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_bulletDataClass:
     m_bulletSpeed: 10
-    m_bulletDuration: 5
+    m_bulletDuration: 1

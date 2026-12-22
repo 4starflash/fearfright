@@ -9,12 +9,6 @@ public class PlayerBattleController : MonoBehaviour
     [SerializeField] private PlayerBattleData m_playerData;
     [SerializeField] private Rigidbody2D m_rb;
     [SerializeField] private Animator m_anim;
-    [SerializeField] private GameObject m_ultHitbox;
-
-    [Header("Reflect Ability Settings")]
-    [SerializeField] private float m_reflectForce = 20f;
-    [SerializeField] private float m_reflectRadius = 3f;
-    [SerializeField] private LayerMask m_reflectableLayer;
 
     [Header("Player Bullet")]
     [SerializeField] private GameObject m_Bullet;
@@ -26,7 +20,6 @@ public class PlayerBattleController : MonoBehaviour
     private bool m_flipped;
 
     public static Action<float> OnHealthChange;
-    public static Action<float> OnEnergyChange;
 
     private void Start()
     {
@@ -101,18 +94,6 @@ public class PlayerBattleController : MonoBehaviour
         }
     }
 
-    private void ExitActionState()
-    {
-        if (m_rb.velocity != Vector2.zero)
-        {
-            m_playerData.currentState = PlayerState.Moving;
-        }
-        else
-        {
-            m_playerData.currentState = PlayerState.Idle;
-        }
-    }
-
     private void FlipPlayer()
     {
         m_flipped = !m_flipped;
@@ -147,21 +128,6 @@ public class PlayerBattleController : MonoBehaviour
         }
     }
 
-    private void UpdateEnergy(float value)
-    {
-        if (m_playerData.currentEnergy + value > m_playerData.maxEnergy)
-        {
-            m_playerData.currentEnergy = m_playerData.maxEnergy;
-        }
-        else
-        {
-            m_playerData.currentEnergy += value;
-        }
-
-        float currentRatio = m_playerData.currentEnergy / m_playerData.maxEnergy;
-        OnEnergyChange?.Invoke(currentRatio);
-    }
-
     private void PlayerDeath()
     {
         m_anim.SetBool("dead", true);
@@ -175,11 +141,5 @@ public class PlayerBattleController : MonoBehaviour
         {
             UpdateHealth(10);
         }
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, m_reflectRadius);
     }
 }

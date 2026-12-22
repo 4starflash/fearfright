@@ -1,0 +1,68 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System;
+using Unity.VisualScripting;
+
+public enum BossState { Alive, Dead}
+
+public abstract class BossController : MonoBehaviour
+{
+    [Header("Boss Components")]
+    [SerializeField] protected BossData m_bossData;
+    [SerializeField] protected Animator m_anim;
+    [SerializeField] protected Rigidbody2D m_rb;
+
+    [Header("Boss References")]
+    [SerializeField] protected Transform m_target;
+
+    protected void Start()
+    {
+        SetCurrentState(BossState.Alive);
+        m_bossData.currentHealth = m_bossData.maxHealth;
+    }
+
+    protected void SetCurrentState(BossState state)
+    {
+        switch (m_bossData.currentState)
+        {
+            case BossState.Alive:
+                AliveBehavior();
+                break;
+            case BossState.Dead:
+                DeadBehavior();
+                break;
+        }
+    }
+
+    protected abstract void AliveBehavior();
+    protected abstract void DeadBehavior();
+
+    private void UpdateHealth(int value)
+    {
+        if (m_bossData.currentHealth - value < 0)
+        {
+            m_bossData.currentHealth = 0;
+        }
+        else
+        {
+            m_bossData.currentHealth -= value;
+        }
+
+        float currentRatio = m_bossData.currentHealth / m_bossData.maxHealth;
+        //OnHealthChange?.Invoke(currentRatio);
+
+        if(m_bossData.currentHealth <= 0)
+        {
+            SetCurrentState(BossState.Dead);
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collider)
+    {
+        if (collider.gameObject.CompareTag("Player"))
+        {
+            UpdateHealth(10);
+        }
+    }
+}
