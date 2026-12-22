@@ -1,6 +1,4 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 
 [CreateAssetMenu(fileName = "PlayerSchoolData", menuName = "Scriptable Objects/PlayerSchoolData")]
 public class PlayerSchoolData : ScriptableObject
