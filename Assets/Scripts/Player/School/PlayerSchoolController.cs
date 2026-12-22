@@ -81,4 +81,12 @@ public class PlayerSchoolController : MonoBehaviour
         localScale.x *= -1;
         transform.localScale = localScale;
     }
+
+    private void OnTriggerEnter2D(Collider2D collider)
+    {
+        if (collider.gameObject.CompareTag("Npc"))
+        {
+            SetCurrentState(PlayerSchoolState.Talking);
+        }
+    }
 }
