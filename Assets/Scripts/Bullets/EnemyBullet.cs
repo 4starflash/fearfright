@@ -3,27 +3,15 @@ using System;
 
 public class EnemyBullet : Bullet
 {
-    [Header("Reflect Settings")]
-    public bool reflected = false;
-    [SerializeField] protected float m_rotationSpeed = 800f;
-
     protected override void FixedUpdate()
     {
-        if (!reflected)
+        if (!m_constantSpeed)
         {
-            if (!m_constantSpeed)
-            {
-                m_rb.AddForce(transform.up * m_bulletData.bulletDataClass.bulletSpeed);
-            }
-            else
-            {
-                m_rb.velocity = transform.up * m_bulletData.bulletDataClass.bulletSpeed;
-            }
+            m_rb.AddForce(transform.up * m_bulletData.bulletSpeed);
         }
-
-        if (reflected)
+        else
         {
-            transform.Rotate(Vector3.forward * m_rotationSpeed * Time.deltaTime);
+            m_rb.velocity = transform.up * m_bulletData.bulletSpeed;
         }
     }
 

@@ -7,11 +7,11 @@ public class PlayerBullet : Bullet
     {
         if (!m_constantSpeed)
         {
-            m_rb.AddForce(transform.up * m_bulletData.bulletDataClass.bulletSpeed);
+            m_rb.AddForce(transform.up * m_bulletData.bulletSpeed);
         }
         else
         {
-            m_rb.velocity = transform.up * m_bulletData.bulletDataClass.bulletSpeed;
+            m_rb.velocity = transform.up * m_bulletData.bulletSpeed;
         }
     }
 

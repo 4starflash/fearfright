@@ -8,8 +8,8 @@ public class BossDetatchedShooter : MonoBehaviour
     [SerializeField] private Vector2[] m_spawnPositions;
 
     [Header("Shooter Details")]
-    [SerializeField] private float m_spawnTime, m_spawnCountdown;
-    [SerializeField] private float m_delayShoot = .2f;
+    [SerializeField] private float m_delayCycle = 1f;
+    [SerializeField] private float m_delayPerShot = .2f;
     [SerializeField] private bool m_shootOnce;
 
     private bool m_shotAlready = false;
@@ -17,7 +17,6 @@ public class BossDetatchedShooter : MonoBehaviour
 
     private void Start()
     {
-        m_spawnCountdown = m_spawnTime;
         m_shotAlready = false;
     }
 
@@ -25,21 +24,24 @@ public class BossDetatchedShooter : MonoBehaviour
     {
         m_timer += Time.deltaTime;
 
-        if (m_shootOnce == true)
+        if (m_timer >= m_delayCycle)
         {
-            if (m_shotAlready == false)
+            if (m_shootOnce == true)
+            {
+                if (m_shotAlready == false)
+                {
+                    Shoot();
+                }
+
+            }
+
+            if (m_shootOnce == false)
             {
                 Shoot();
             }
 
+            m_timer = 0;
         }
-
-        if (m_shootOnce == false)
-        {
-            Shoot();
-        }
-
-        m_timer = 0;
     }
 
     private void Shoot()
@@ -52,7 +54,7 @@ public class BossDetatchedShooter : MonoBehaviour
         for (int i = 0; i < m_spawnPositions.Length; i++)
         {
             Instantiate(m_bulletPrefab, m_spawnPositions[i], Quaternion.identity);
-            yield return new WaitForSeconds(m_delayShoot);
+            yield return new WaitForSeconds(m_delayPerShot);
         }
 
         m_shotAlready = true;

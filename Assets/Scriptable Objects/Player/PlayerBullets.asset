@@ -12,6 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 799eeaaf8fe81ab4c9a1141469b445d0, type: 3}
   m_Name: PlayerBullets
   m_EditorClassIdentifier: 
-  m_bulletDataClass:
-    m_bulletSpeed: 10
-    m_bulletDuration: 1
+  m_bulletSpeed: 10
+  m_bulletDuration: 1

@@ -10,14 +10,12 @@ public class Bullet : MonoBehaviour
     [Header("Bullet Settings")]
     [SerializeField] protected bool m_constantSpeed;
 
-    
-
     private float m_timer;
 
     private void Update()
     {
         m_timer += Time.deltaTime;
-        if (m_timer >= m_bulletData.bulletDataClass.bulletDuration)
+        if (m_timer >= m_bulletData.bulletDuration)
         {
             DestroyBullet();
         }
