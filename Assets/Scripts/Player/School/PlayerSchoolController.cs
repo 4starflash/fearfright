@@ -117,9 +117,13 @@ public class PlayerSchoolController : MonoBehaviour
             }
         }
 
-        if (collider.gameObject.CompareTag("Door"))
+        if (collider.gameObject.CompareTag("ForwardDoor"))
         {
             Locator.Instance.SceneChanger.LoadNextScene();
+        }
+        else if (collider.gameObject.CompareTag("BackwardDoor"))
+        {
+            Locator.Instance.SceneChanger.LoadPreviousScene();
         }
     }
 
