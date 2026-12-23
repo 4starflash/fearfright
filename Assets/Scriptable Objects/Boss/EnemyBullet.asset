@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: EnemyBullet
   m_EditorClassIdentifier: 
   m_bulletSpeed: 6
-  m_bulletDuration: 1
+  m_bulletDuration: 2

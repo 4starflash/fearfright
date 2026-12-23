@@ -161,8 +161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52b91091a001e07419bfb2e63718acbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_bulletData: {fileID: 11400000, guid: 5f428e92be8de43459472ffd1712bf07, type: 2}
+  m_bulletData: {fileID: 11400000, guid: 152c06c12adf8774794015aa8082d1cf, type: 2}
   m_rb: {fileID: 2113798867860312021}
   m_constantSpeed: 0
-  reflected: 0
-  m_rotationSpeed: 800
+  m_upOrDown: 1
