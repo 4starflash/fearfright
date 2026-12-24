@@ -4,18 +4,19 @@ using System;
 public class Bullet : MonoBehaviour
 {
     [Header("Bullet Components")]
-    [SerializeField] protected BulletData m_bulletData;
     [SerializeField] protected Rigidbody2D m_rb;
 
     [Header("Bullet Settings")]
     [SerializeField] protected bool m_constantSpeed;
+    [SerializeField] protected float m_bulletSpeed;
+    [SerializeField] protected float m_bulletDuration;
 
     private float m_timer;
 
     private void Update()
     {
         m_timer += Time.deltaTime;
-        if (m_timer >= m_bulletData.bulletDuration)
+        if (m_timer >= m_bulletDuration)
         {
             DestroyBullet();
         }

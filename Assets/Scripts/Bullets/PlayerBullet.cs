@@ -7,17 +7,17 @@ public class PlayerBullet : Bullet
     {
         if (!m_constantSpeed)
         {
-            m_rb.AddForce(transform.up * m_bulletData.bulletSpeed);
+            m_rb.AddForce(transform.up * m_bulletSpeed);
         }
         else
         {
-            m_rb.velocity = transform.up * m_bulletData.bulletSpeed;
+            m_rb.velocity = transform.up * m_bulletSpeed;
         }
     }
 
     protected override void OnTriggerEnter2D(Collider2D collider)
     {
-        if (collider.gameObject.CompareTag("Enemy"))
+        if (collider.gameObject.CompareTag("Enemy") || collider.gameObject.CompareTag("Border"))
         {
             DestroyBullet();
         }

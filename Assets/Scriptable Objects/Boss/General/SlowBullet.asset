@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 799eeaaf8fe81ab4c9a1141469b445d0, type: 3}
-  m_Name: EnemyBullet
+  m_Name: SlowBullet
   m_EditorClassIdentifier: 
-  m_bulletSpeed: 6
-  m_bulletDuration: 2
+  m_bulletSpeed: 3
+  m_bulletDuration: 3

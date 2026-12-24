@@ -34,7 +34,7 @@ public class HomingBullet : Bullet
 
     private void Movement()
     {
-        m_rb.velocity = (m_target.position - transform.position).normalized * m_bulletData.bulletSpeed;
+        m_rb.velocity = (m_target.position - transform.position).normalized * m_bulletSpeed;
         currentVelocity = m_rb.velocity;
     }
 }
