@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum PlayerState { Idle, Moving, Dead }
+public enum PlayerState { Idle, Moving, Talking, Dead }
 
 public class PlayerBattleController : MonoBehaviour
 {
@@ -21,11 +21,27 @@ public class PlayerBattleController : MonoBehaviour
 
     public static Action<float> OnHealthChange;
 
+    private void Awake()
+    {
+        SetCurrentState(PlayerState.Idle);
+    }
+
     private void Start()
     {
         m_playerData.currentHealth = m_playerData.maxHealth;
         m_playerData.currentEnergy = m_playerData.maxEnergy;
-        SetCurrentState(PlayerState.Idle);
+    }
+
+    private void OnEnable()
+    {
+        StageManager.OnEnterDialogue += SetCurrentState;
+        StageManager.OnExitDialogue += SetCurrentState;
+    }
+
+    private void OnDisable()
+    {
+        StageManager.OnEnterDialogue -= SetCurrentState;
+        StageManager.OnExitDialogue -= SetCurrentState;
     }
 
     private void Update()
@@ -35,15 +51,6 @@ public class PlayerBattleController : MonoBehaviour
             m_movementInput.x = Input.GetAxisRaw("Horizontal");
             m_movementInput.y = Input.GetAxisRaw("Vertical");
             m_movementInput = m_movementInput.normalized;
-
-            if (m_rb.velocity != Vector2.zero)
-            {
-                SetCurrentState(PlayerState.Moving);
-            }
-            else if (m_rb.velocity == Vector2.zero)
-            {
-                SetCurrentState(PlayerState.Idle);
-            }
 
             // Flip player when turning
             if (m_movementInput.x > 0 && m_flipped)
@@ -57,14 +64,27 @@ public class PlayerBattleController : MonoBehaviour
 
             // Z to shoot bullets
             m_timer += Time.deltaTime;
-            if (Input.GetKey(KeyCode.Z))
+
+            if(m_playerData.currentState != PlayerState.Talking)
             {
-                if (m_timer >= m_firingRate)
+                if (m_rb.velocity != Vector2.zero)
                 {
-                    Shoot();
-                    m_timer = 0;
+                    SetCurrentState(PlayerState.Moving);
                 }
-            }
+                else if (m_rb.velocity == Vector2.zero)
+                {
+                    SetCurrentState(PlayerState.Idle);
+                }
+
+                if (Input.GetKey(KeyCode.Z))
+                {
+                    if (m_timer >= m_firingRate)
+                    {
+                        Shoot();
+                        m_timer = 0;
+                    }
+                }
+            }  
         }
     }
 
@@ -87,6 +107,9 @@ public class PlayerBattleController : MonoBehaviour
                 break;
             case PlayerState.Moving:
                 m_anim.SetBool("move", true);
+                break;
+            case PlayerState.Talking:
+                Debug.Log("is talking");
                 break;
             case PlayerState.Dead:
                 PlayerDeath();

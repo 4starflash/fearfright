@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class BookBoss : BossController
 {
-    private enum BossPhase { First, Second, Third, Fourth, Fifth }
+    private enum BossPhase { Idle, First, Second, Third, Fourth, Fifth }
     private BossPhase m_bossPhase;
 
     [Header("Phase Change Threshold")]
@@ -12,7 +12,7 @@ public class BookBoss : BossController
     protected override void Start()
     {
         base.Start();
-        SetCurrentPhase(BossPhase.First);
+        SetCurrentPhase(BossPhase.Idle);
     }
 
     private void SetCurrentPhase(BossPhase phase)
@@ -69,9 +69,9 @@ public class BookBoss : BossController
         ActivateShooter(4);
     }
 
-    protected override void AliveBehavior()
+    protected override void FightingBehavior()
     {
-
+        SetCurrentPhase(BossPhase.First);
     }
 
     protected override void DeadBehavior()

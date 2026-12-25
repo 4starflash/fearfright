@@ -6,12 +6,13 @@ TagManager:
   tags:
   - Border
   - Enemy
-  - PlayerAbility
   - DamageSource
   - Npc
   - UI
   - ForwardDoor
   - BackwardDoor
+  - PlayerBullet
+  - PlayerAbility
   layers:
   - Default
   - TransparentFX

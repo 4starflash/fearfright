@@ -20,5 +20,6 @@ public class Locator : MonoBehaviour
 
         GameObject SceneChangerObject = GameObject.FindWithTag("GameController");
         SceneChanger = SceneChangerObject.GetComponent<SceneChanger>();
+
     }
 }

@@ -5,7 +5,10 @@ using UnityEngine;
 
 public class DialogueController : MonoBehaviour
 {
+    [SerializeField] private bool m_isBattleDialogue;
+
     public static Action<PlayerSchoolState> OnEndDialogue;
+    public static Action<StageState> OnEndBattleDialogue;
 
     private void OnEnable()
     {
@@ -43,9 +46,19 @@ public class DialogueController : MonoBehaviour
         }
     }
 
+    //invoke to stage manager for battle scenes to change state to combat active
     private void EndDialogue()
     {
         gameObject.SetActive(false);
-        OnEndDialogue?.Invoke(PlayerSchoolState.Idle);
+
+        if(m_isBattleDialogue == false)
+        {
+            OnEndDialogue?.Invoke(PlayerSchoolState.Idle);
+        }
+
+        else if(m_isBattleDialogue == true)
+        {
+            OnEndBattleDialogue?.Invoke(StageState.CombatActive);
+        }
     }
 }

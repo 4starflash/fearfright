@@ -12,7 +12,6 @@ public class Bullet : MonoBehaviour
     [SerializeField] protected float m_bulletDuration;
 
     private float m_timer;
-
     private void Update()
     {
         m_timer += Time.deltaTime;

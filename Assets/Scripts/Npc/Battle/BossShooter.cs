@@ -25,14 +25,14 @@ public class BossShooter : MonoBehaviour
     [SerializeField] private Transform m_firePoint;
     
     private float m_startAngle;
-    [SerializeField] private Transform m_target;
+    private Transform m_target;
 
     [Header("Bullet")]
     [SerializeField] private GameObject m_bulletPrefab;
 
-
     private void Start()
     {
+        m_target = PlayerLocator.Instance.PlayerBattleObject.transform;
         m_startAngle = -m_spreadAngle / 2f;
     }
 

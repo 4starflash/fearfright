@@ -50,7 +50,7 @@ public class TestBoss : BossController
         ActivateShooter(2);
     }
 
-    protected override void AliveBehavior()
+    protected override void FightingBehavior()
     {
 
     }

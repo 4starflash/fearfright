@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum BossState { Alive, Dead}
+public enum BossState { Fighting, Talking, Dead}
 
 public abstract class BossController : MonoBehaviour
 {
@@ -20,8 +20,19 @@ public abstract class BossController : MonoBehaviour
 
     protected virtual void Start()
     {
-        SetCurrentState(BossState.Alive);
+        SetCurrentState(BossState.Fighting);
         m_bossData.currentHealth = m_bossData.maxHealth;
+    }
+    private void OnEnable()
+    {
+        StageManager.OnEnterDialogueBoss += SetCurrentState;
+        StageManager.OnExitDialogueBoss += SetCurrentState;
+    }
+
+    private void OnDisable()
+    {
+        StageManager.OnEnterDialogueBoss -= SetCurrentState;
+        StageManager.OnExitDialogueBoss -= SetCurrentState;
     }
 
     protected void SetCurrentState(BossState state)
@@ -30,8 +41,8 @@ public abstract class BossController : MonoBehaviour
 
         switch (m_bossData.currentState)
         {
-            case BossState.Alive:
-                AliveBehavior();
+            case BossState.Fighting:
+                FightingBehavior();
                 break;
             case BossState.Dead:
                 DeadBehavior();
@@ -39,7 +50,7 @@ public abstract class BossController : MonoBehaviour
         }
     }
 
-    protected abstract void AliveBehavior();
+    protected abstract void FightingBehavior();
     protected abstract void DeadBehavior();
 
     protected virtual void UpdateHealth(int value)
@@ -75,7 +86,7 @@ public abstract class BossController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collider)
     {
-        if (collider.gameObject.CompareTag("Player"))
+        if (collider.gameObject.CompareTag("PlayerBullet"))
         {
             UpdateHealth(10);
         }

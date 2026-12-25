@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using System.Collections;
 
 public class EnemyBullet : Bullet
 {
@@ -8,6 +9,7 @@ public class EnemyBullet : Bullet
 
     [Header("False for horizontal movement")]
     [SerializeField] private bool m_verticalMovement = true;
+
     protected override void FixedUpdate()
     {
         if (!m_constantSpeed)
