@@ -21,7 +21,7 @@ public abstract class BossController : MonoBehaviour
 
     protected virtual void Start()
     {
-        SetCurrentState(BossState.Fighting);
+        SetCurrentState(BossState.Talking);
         m_bossData.currentHealth = m_bossData.maxHealth;
     }
     private void OnEnable()
@@ -95,7 +95,7 @@ public abstract class BossController : MonoBehaviour
     {
         if (collider.gameObject.CompareTag("PlayerBullet"))
         {
-            UpdateHealth(10);
+            UpdateHealth(1);
         }
     }
 }

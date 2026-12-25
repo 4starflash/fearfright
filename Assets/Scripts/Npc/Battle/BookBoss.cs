@@ -23,6 +23,9 @@ public class BookBoss : BossController
 
         switch (m_bossPhase)
         {
+            case BossPhase.Idle:
+                IdlePhase();
+                break;
             case BossPhase.First:
                 FirstPhase();
                 break;
@@ -38,6 +41,17 @@ public class BookBoss : BossController
             case BossPhase.Fifth:
                 FifthPhase();
                 break;
+        }
+    }
+
+    private void IdlePhase()
+    {
+        for (int i = 0; i < m_bossShooter.Length; i++)
+        {
+            if (m_bossShooter[i] != null)
+            {
+                m_bossShooter[i].SetActive(false);
+            }
         }
     }
 
@@ -119,6 +133,6 @@ public class BookBoss : BossController
     protected override void DialoguePartTwo()
     {
         base.DialoguePartTwo();
-        m_bossPhase = BossPhase.Idle;
+        SetCurrentPhase(BossPhase.Idle);
     }
 }
