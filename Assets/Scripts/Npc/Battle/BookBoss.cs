@@ -99,7 +99,7 @@ public class BookBoss : BossController
 
     protected override void DeadBehavior()
     {
-
+        base.DeadBehavior();
     }
 
     protected override void UpdateHealth(int value)
@@ -123,9 +123,14 @@ public class BookBoss : BossController
             SetCurrentPhase(BossPhase.Fourth);
         }
 
-        else if (m_currentHealthRatio <= m_phaseChangePoint[3])
+        else if (m_currentHealthRatio <= m_phaseChangePoint[3] && m_currentHealthRatio > 0)
         {
             SetCurrentPhase(BossPhase.Fifth);
+        }
+
+        else if (m_currentHealthRatio <= 0)
+        {
+            SetCurrentPhase(BossPhase.Idle);
         }
     }
 

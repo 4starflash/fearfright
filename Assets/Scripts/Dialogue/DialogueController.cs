@@ -5,7 +5,8 @@ using UnityEngine;
 
 public class DialogueController : MonoBehaviour
 {
-    [SerializeField] private bool m_isBattleDialogue;
+    enum DialogueType { School, Battle, StageClear }
+    [SerializeField] private DialogueType m_dialogueType;
 
     public static Action<PlayerSchoolState> OnEndDialogue;
     public static Action<StageState> OnEndBattleDialogue;
@@ -51,14 +52,20 @@ public class DialogueController : MonoBehaviour
     {
         gameObject.SetActive(false);
 
-        if(m_isBattleDialogue == false)
+        if(m_dialogueType == DialogueType.School)
         {
             OnEndDialogue?.Invoke(PlayerSchoolState.Idle);
         }
 
-        else if(m_isBattleDialogue == true)
+        else if(m_dialogueType == DialogueType.Battle)
         {
             OnEndBattleDialogue?.Invoke(StageState.CombatActive);
+        }
+
+        else if(m_dialogueType == DialogueType.StageClear)
+        {
+            //return to school scene
+            Debug.Log("Stage Clear");
         }
     }
 }

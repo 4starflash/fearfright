@@ -17,7 +17,9 @@ public abstract class BossController : MonoBehaviour
     [SerializeField] protected GameObject[] m_bossShooter;
 
     protected float m_currentHealthRatio;
+
     public static Action<StageState> OnDialoguePartTwo;
+    public static Action<StageState> OnBossDead;
 
     protected virtual void Start()
     {
@@ -52,7 +54,10 @@ public abstract class BossController : MonoBehaviour
     }
 
     protected abstract void FightingBehavior();
-    protected abstract void DeadBehavior();
+    protected virtual void DeadBehavior()
+    {
+        OnBossDead?.Invoke(StageState.DialogueActive);
+    }
 
     protected virtual void UpdateHealth(int value)
     {

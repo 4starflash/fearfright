@@ -27,12 +27,15 @@ public class StageManager : MonoBehaviour
     {
         DialogueController.OnEndBattleDialogue += SetCurrentState;
         BossController.OnDialoguePartTwo += SetCurrentState;
+        BossController.OnBossDead += SetCurrentState;
         
     }
 
     private void OnDisable()
     {
         DialogueController.OnEndBattleDialogue -= SetCurrentState;
+        BossController.OnDialoguePartTwo -= SetCurrentState;
+        BossController.OnBossDead -= SetCurrentState;
     }
 
     private void SetCurrentState(StageState state)
@@ -51,7 +54,7 @@ public class StageManager : MonoBehaviour
 
     // Change player and boss states to Talking
     // Player can only shoot when not in talk
-    // Phooters on boss are deactivated when entering talk
+    // Shooters on boss are deactivated when entering talk
     private void DialogueActive()
     {
         Locator.Instance.DialogueActivator.ActivateDialogue(m_currentDialogue);
