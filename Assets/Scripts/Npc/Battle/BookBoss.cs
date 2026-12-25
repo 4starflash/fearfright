@@ -9,6 +9,8 @@ public class BookBoss : BossController
     [Header("Phase Change Threshold")]
     [SerializeField] private float[] m_phaseChangePoint = new float[4];
 
+    private bool m_phaseTwoStart = false;
+
     protected override void Start()
     {
         base.Start();
@@ -71,7 +73,14 @@ public class BookBoss : BossController
 
     protected override void FightingBehavior()
     {
-        SetCurrentPhase(BossPhase.First);
+        if(m_phaseTwoStart == false)
+        {
+            SetCurrentPhase(BossPhase.First);
+        }
+        else
+        {
+            SetCurrentPhase(BossPhase.Second);
+        }
     }
 
     protected override void DeadBehavior()
@@ -83,9 +92,11 @@ public class BookBoss : BossController
     {
         base.UpdateHealth(value);
 
-        if (m_currentHealthRatio <= m_phaseChangePoint[0] && m_currentHealthRatio > m_phaseChangePoint[1])
+        if (m_currentHealthRatio <= m_phaseChangePoint[0] && m_currentHealthRatio > m_phaseChangePoint[1] && m_phaseTwoStart == false)
         {
-            SetCurrentPhase(BossPhase.Second);
+            // Plays the second part of the tutorial before phase 2 begins
+            DialoguePartTwo();
+            m_phaseTwoStart = true;
         }
 
         else if (m_currentHealthRatio <= m_phaseChangePoint[1] && m_currentHealthRatio > m_phaseChangePoint[2])
@@ -102,5 +113,12 @@ public class BookBoss : BossController
         {
             SetCurrentPhase(BossPhase.Fifth);
         }
+    }
+
+    // Allows this child class to invoke the event
+    protected override void DialoguePartTwo()
+    {
+        base.DialoguePartTwo();
+        m_bossPhase = BossPhase.Idle;
     }
 }

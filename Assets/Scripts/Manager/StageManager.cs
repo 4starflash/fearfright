@@ -6,6 +6,7 @@ public enum StageState { DialogueActive, CombatActive }
 public class StageManager : MonoBehaviour
 {
     public StageState m_currentState;
+    private int m_currentDialogue;
 
     public static Action<PlayerState> OnEnterDialogue;
     public static Action<PlayerState> OnExitDialogue;
@@ -13,14 +14,20 @@ public class StageManager : MonoBehaviour
     public static Action<BossState> OnEnterDialogueBoss;
     public static Action<BossState> OnExitDialogueBoss;
 
+    private void Awake()
+    {
+        m_currentDialogue = 0;
+    }
     private void Start()
     {
-        SetCurrentState(StageState.DialogueActive); 
+        SetCurrentState(StageState.DialogueActive);
     }
 
     private void OnEnable()
     {
         DialogueController.OnEndBattleDialogue += SetCurrentState;
+        BossController.OnDialoguePartTwo += SetCurrentState;
+        
     }
 
     private void OnDisable()
@@ -47,9 +54,12 @@ public class StageManager : MonoBehaviour
     // Phooters on boss are deactivated when entering talk
     private void DialogueActive()
     {
-        Locator.Instance.DialogueActivator.ActivateDialogue(0);
+        Locator.Instance.DialogueActivator.ActivateDialogue(m_currentDialogue);
         OnEnterDialogue?.Invoke(PlayerState.Talking);
         OnEnterDialogueBoss?.Invoke(BossState.Talking);
+
+        // Next time this method is called, the next set of dialogue will play
+        m_currentDialogue += 1;
     }
 
     // Change state of player and boss to fight

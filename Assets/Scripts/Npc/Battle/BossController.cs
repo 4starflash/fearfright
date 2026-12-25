@@ -17,6 +17,7 @@ public abstract class BossController : MonoBehaviour
     [SerializeField] protected GameObject[] m_bossShooter;
 
     protected float m_currentHealthRatio;
+    public static Action<StageState> OnDialoguePartTwo;
 
     protected virtual void Start()
     {
@@ -82,6 +83,12 @@ public abstract class BossController : MonoBehaviour
                 m_bossShooter[i].SetActive(i == targetIndex);
             }
         }
+    }
+
+    // Allows child classes to invoke this event
+    protected virtual void DialoguePartTwo()
+    {
+        OnDialoguePartTwo?.Invoke(StageState.DialogueActive);
     }
 
     private void OnTriggerEnter2D(Collider2D collider)
