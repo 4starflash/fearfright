@@ -57,6 +57,7 @@ public abstract class BossController : MonoBehaviour
     protected virtual void DeadBehavior()
     {
         OnBossDead?.Invoke(StageState.DialogueActive);
+        Debug.Log("Boss is dead");
     }
 
     protected virtual void UpdateHealth(int value)
@@ -72,8 +73,7 @@ public abstract class BossController : MonoBehaviour
 
         m_currentHealthRatio = m_bossData.currentHealth / m_bossData.maxHealth;
         //OnHealthChange?.Invoke(m_currentHealthRatio);
-
-        if (m_bossData.currentHealth <= 0)
+        if (m_bossData.currentHealth <= 0 && m_bossData.currentState != BossState.Dead)
         {
             SetCurrentState(BossState.Dead);
         }

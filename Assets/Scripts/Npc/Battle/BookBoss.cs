@@ -115,17 +115,26 @@ public class BookBoss : BossController
 
         else if (m_currentHealthRatio <= m_phaseChangePoint[1] && m_currentHealthRatio > m_phaseChangePoint[2])
         {
-            SetCurrentPhase(BossPhase.Third);
+            if(m_bossPhase != BossPhase.Third)
+            {
+                SetCurrentPhase(BossPhase.Third);
+            }
         }
 
         else if (m_currentHealthRatio <= m_phaseChangePoint[2] && m_currentHealthRatio > m_phaseChangePoint[3])
         {
-            SetCurrentPhase(BossPhase.Fourth);
+            if (m_bossPhase != BossPhase.Fourth)
+            {
+                SetCurrentPhase(BossPhase.Fourth);
+            }
         }
 
         else if (m_currentHealthRatio <= m_phaseChangePoint[3] && m_currentHealthRatio > 0)
         {
-            SetCurrentPhase(BossPhase.Fifth);
+            if (m_bossPhase != BossPhase.Fifth)
+            {
+                SetCurrentPhase(BossPhase.Fifth);
+            }
         }
 
         else if (m_currentHealthRatio <= 0)

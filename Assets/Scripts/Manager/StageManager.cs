@@ -7,6 +7,7 @@ public class StageManager : MonoBehaviour
 {
     public StageState m_currentState;
     private int m_currentDialogue;
+    private bool m_currentlySpeaking;
 
     public static Action<PlayerState> OnEnterDialogue;
     public static Action<PlayerState> OnExitDialogue;
@@ -17,6 +18,7 @@ public class StageManager : MonoBehaviour
     private void Awake()
     {
         m_currentDialogue = 0;
+        m_currentlySpeaking = false;
     }
     private void Start()
     {
@@ -44,7 +46,10 @@ public class StageManager : MonoBehaviour
         switch (m_currentState)
         {
             case StageState.DialogueActive:
-                DialogueActive();
+                if(!m_currentlySpeaking)
+                {
+                    DialogueActive();
+                }
                 break;
             case StageState.CombatActive:
                 CombatActive();
@@ -63,6 +68,8 @@ public class StageManager : MonoBehaviour
 
         // Next time this method is called, the next set of dialogue will play
         m_currentDialogue += 1;
+        // prevents method from being called twice if two bullets hit boss as dialogue is activated
+        m_currentlySpeaking = true;
     }
 
     // Change state of player and boss to fight
@@ -71,6 +78,7 @@ public class StageManager : MonoBehaviour
     {
         OnExitDialogue?.Invoke(PlayerState.Idle);
         OnExitDialogueBoss?.Invoke(BossState.Fighting);
+        m_currentlySpeaking = false;
     }
 
 }
