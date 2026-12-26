@@ -48,6 +48,7 @@ MonoBehaviour:
   m_rotationType: 0
   m_aimAtPlayer: 0
   m_firingRate: 1
+  m_startUpDelay: 0
   m_numberOfBullets: 6
   m_rotationAngle: 0
   m_spreadAngle: 360
@@ -174,8 +175,8 @@ CapsuleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.09489769, y: -0.046428323}
-  m_Size: {x: 0.6971489, y: 3.308842}
+  m_Offset: {x: -0.09489769, y: -0.06607465}
+  m_Size: {x: 0.6971489, y: 3.839292}
   m_Direction: 0
 --- !u!50 &1791764287808074134
 Rigidbody2D:

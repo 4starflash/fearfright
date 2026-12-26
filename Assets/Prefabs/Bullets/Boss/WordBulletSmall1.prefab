@@ -119,8 +119,8 @@ CapsuleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.09489769, y: -0.046428323}
-  m_Size: {x: 0.6971489, y: 3.308842}
+  m_Offset: {x: -0.094897695, y: -0.052666266}
+  m_Size: {x: 0.6971489, y: 2.7058072}
   m_Direction: 0
 --- !u!50 &7177864897262868222
 Rigidbody2D:

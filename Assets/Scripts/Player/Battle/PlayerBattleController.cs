@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 public enum PlayerState { Idle, Moving, Talking, Dead }
@@ -9,6 +11,7 @@ public class PlayerBattleController : MonoBehaviour
     [SerializeField] private PlayerBattleData m_playerData;
     [SerializeField] private Rigidbody2D m_rb;
     [SerializeField] private Animator m_anim;
+    [SerializeField] private SpriteRenderer m_spriteRenderer;
 
     [Header("Player Bullet")]
     [SerializeField] private GameObject m_Bullet;
@@ -16,8 +19,13 @@ public class PlayerBattleController : MonoBehaviour
     private float m_timer;
     [SerializeField] private float m_firingRate = 0.2f;
 
+    [Header("Iframes Setting")]
+    [SerializeField] private float m_iframesDuration = 3;
+    [SerializeField] private int m_numberOfFlashes = 4;
+
     private Vector2 m_movementInput;
     private bool m_flipped;
+    private bool m_canTakeDamage = true;
 
     public static Action<float> OnHealthChange;
 
@@ -30,6 +38,7 @@ public class PlayerBattleController : MonoBehaviour
     {
         m_playerData.currentHealth = m_playerData.maxHealth;
         m_playerData.currentEnergy = m_playerData.maxEnergy;
+        m_canTakeDamage = true;
     }
 
     private void OnEnable()
@@ -158,11 +167,29 @@ public class PlayerBattleController : MonoBehaviour
         m_rb.velocity = Vector2.zero;
     }
 
+    //player cannot take more damage for the specified duration upon taking damage
+    private IEnumerator Invulnerability()
+    {
+        m_canTakeDamage = false;
+        for (int i = 0; i < m_numberOfFlashes; i++)
+        {
+            m_spriteRenderer.color = new Color(1, 0, 0, 0.5f);
+            yield return new WaitForSeconds(m_iframesDuration / (m_numberOfFlashes * 2));
+            m_spriteRenderer.color = Color.white;
+            yield return new WaitForSeconds(m_iframesDuration / (m_numberOfFlashes * 2));
+        }
+        m_canTakeDamage = true;
+    }
+
     private void OnTriggerEnter2D(Collider2D collider)
     {
         if (collider.gameObject.CompareTag("DamageSource"))
         {
-            UpdateHealth(10);
+            if (m_canTakeDamage)
+            {
+                UpdateHealth(10);
+                StartCoroutine(Invulnerability());
+            }
         }
     }
 }

@@ -11,6 +11,9 @@ public class BossShooter : MonoBehaviour
     [Header("Shooter Settings")]
     [SerializeField] private bool m_aimAtPlayer;
     [SerializeField] private float m_firingRate = .2f;
+    // delay the initial shot to stagger firing rates
+    [SerializeField] private float m_startUpDelay;
+    private bool m_fireInitialShot;
     private float m_timer;
 
     [Header("MultiShot Settings")]
@@ -34,6 +37,7 @@ public class BossShooter : MonoBehaviour
     {
         m_target = PlayerLocator.Instance.PlayerBattleObject.transform;
         m_startAngle = -m_spreadAngle / 2f;
+        m_fireInitialShot = false;
     }
 
 
@@ -45,22 +49,37 @@ public class BossShooter : MonoBehaviour
         }
 
         m_timer += Time.deltaTime;
-        if (m_timer >= m_firingRate)
+        if (!m_fireInitialShot)
         {
-            if (m_rotationType == RotationType.Spin)
+            if (m_timer >= (m_firingRate + m_startUpDelay))
             {
-                m_startAngle = m_startAngle + m_rotationAngle;
-
-                if (m_startAngle >= 360f)
-                {
-                    m_startAngle = m_startAngle - 360f;
-                }
+                ShootBullet();
             }
-
-            ChooseShootType();
-
-            m_timer = 0;
         }
+        else
+        {
+            if ((m_timer) >= m_firingRate)
+            {
+                ShootBullet();
+            }
+        }
+    }
+
+    private void ShootBullet()
+    {
+        if (m_rotationType == RotationType.Spin)
+        {
+            m_startAngle = m_startAngle + m_rotationAngle;
+
+            if (m_startAngle >= 360f)
+            {
+                m_startAngle = m_startAngle - 360f;
+            }
+        }
+
+        ChooseShootType();
+        m_timer = 0;
+        m_fireInitialShot = true;
     }
 
     public void ShootBullets(GameObject bullet, int numberOfBullets, float spreadAngle, bool aim)
@@ -88,6 +107,7 @@ public class BossShooter : MonoBehaviour
         }
     }
 
+    // Shoots single bullet
     private void ShootSingleShot()
     {
         if (m_target != null)
