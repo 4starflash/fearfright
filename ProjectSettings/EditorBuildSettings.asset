@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/RoomTest 1.unity
     guid: e2ce935832a62af49bf83e86c3f35235
+  - enabled: 1
+    path: Assets/Scenes/TutorialStage.unity
+    guid: 88862a81726292e4285b3454ff12e465
   m_configObjects: {}

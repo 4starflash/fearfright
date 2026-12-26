@@ -3,9 +3,10 @@ using UnityEngine;
 
 public class SceneChanger : MonoBehaviour
 {
-    public void LoadSceneByIndex(int buildIndex)
+    public SceneData m_sceneData;
+    public void LoadSceneByName(string sceneName)
     {
-        SceneManager.LoadScene(buildIndex);
+        SceneManager.LoadScene(sceneName);
     }
     public void LoadNextScene()
     {
@@ -16,5 +17,10 @@ public class SceneChanger : MonoBehaviour
     {
         int prevIndex = SceneManager.GetActiveScene().buildIndex - 1;
         SceneManager.LoadScene(prevIndex);
+    }
+
+    public void RecordCurrentSceneID()
+    {
+        m_sceneData.lastSceneName = SceneManager.GetActiveScene().name;
     }
 }

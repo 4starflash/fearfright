@@ -524,7 +524,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e42d05d78d9544e8db30330ba30e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_dialogueType: 1
+  m_dialogueType: 2
+  m_bossFightName: 
 --- !u!114 &143519069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1308,6 +1309,16 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 442098198}
   m_CullTransparentMesh: 1
+--- !u!1 &444363570 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5335777655648385032, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+  m_PrefabInstance: {fileID: 9123694488425811447}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &444363572 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 5274551272039475833, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+  m_PrefabInstance: {fileID: 9123694488425811447}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &445175008
 GameObject:
   m_ObjectHideFlags: 0
@@ -1712,6 +1723,16 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 493106357}
   m_CullTransparentMesh: 1
+--- !u!1 &507345727 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5968097475982620884, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+  m_PrefabInstance: {fileID: 9123694488425811447}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &507345729 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 6461421621990611074, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+  m_PrefabInstance: {fileID: 9123694488425811447}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2580,6 +2601,16 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2807860831561374963, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
   m_PrefabInstance: {fileID: 1647837951}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &690818506 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4092117073705627240, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+  m_PrefabInstance: {fileID: 9123694488425811447}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &690818508 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 1317409966568060653, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+  m_PrefabInstance: {fileID: 9123694488425811447}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &718749322
 GameObject:
   m_ObjectHideFlags: 0
@@ -2769,7 +2800,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e42d05d78d9544e8db30330ba30e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_dialogueType: 1
+  m_dialogueType: 2
+  m_bossFightName: 
 --- !u!114 &794431420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2995,6 +3027,16 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 832861893}
   m_CullTransparentMesh: 1
+--- !u!1 &874309021 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1622571819792379116, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+  m_PrefabInstance: {fileID: 9123694488425811447}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &874309023 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 2153524119896140378, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+  m_PrefabInstance: {fileID: 9123694488425811447}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &877888266
 GameObject:
   m_ObjectHideFlags: 0
@@ -6091,10 +6133,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2426182928224796152, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
-      propertyPath: m_bossData
-      value: 
-      objectReference: {fileID: 11400000, guid: 50793bfeb26822d48a22befbc5a44ea2, type: 2}
-    - target: {fileID: 2426182928224796152, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
       propertyPath: m_bossShooter.Array.data[0]
       value: 
       objectReference: {fileID: 1642768724}
@@ -6114,34 +6152,6 @@ PrefabInstance:
       propertyPath: m_bossShooter.Array.data[4]
       value: 
       objectReference: {fileID: 765029778}
-    - target: {fileID: 6560243973031120299, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
-      propertyPath: m_Name
-      value: Word Shot
-      objectReference: {fileID: 0}
-    - target: {fileID: 6833949893053290716, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
-      propertyPath: m_firingRate
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 6833949893053290716, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
-      propertyPath: m_aimAtPlayer
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6833949893053290716, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
-      propertyPath: m_shooterType
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6833949893053290716, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
-      propertyPath: m_spreadAngle
-      value: 130
-      objectReference: {fileID: 0}
-    - target: {fileID: 6833949893053290716, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
-      propertyPath: m_bulletPrefab
-      value: 
-      objectReference: {fileID: 5386553634886938261, guid: e3dfa31184100c3479344ae03f6ac8df, type: 3}
-    - target: {fileID: 6833949893053290716, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
-      propertyPath: m_numberOfBullets
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 7001464473616468359, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.03
@@ -6958,7 +6968,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e42d05d78d9544e8db30330ba30e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_dialogueType: 2
+  m_dialogueType: 3
+  m_bossFightName: 
 --- !u!114 &1833468985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7999,6 +8010,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6b4e85933bedc14d8d388f074d55d31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_sceneData: {fileID: 11400000, guid: a2e2bc1901fba4c48acf264ea628343c, type: 2}
 --- !u!1 &2091959224
 GameObject:
   m_ObjectHideFlags: 0
@@ -8150,6 +8162,46 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5604020400661364386, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+      propertyPath: m_abilitySprite.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5604020400661364386, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+      propertyPath: m_abilityOptions.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5604020400661364386, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+      propertyPath: m_abilitySprite.Array.data[0]
+      value: 
+      objectReference: {fileID: 507345729}
+    - target: {fileID: 5604020400661364386, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+      propertyPath: m_abilitySprite.Array.data[1]
+      value: 
+      objectReference: {fileID: 444363572}
+    - target: {fileID: 5604020400661364386, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+      propertyPath: m_abilitySprite.Array.data[2]
+      value: 
+      objectReference: {fileID: 874309023}
+    - target: {fileID: 5604020400661364386, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+      propertyPath: m_abilitySprite.Array.data[3]
+      value: 
+      objectReference: {fileID: 690818508}
+    - target: {fileID: 5604020400661364386, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+      propertyPath: m_abilityOptions.Array.data[0]
+      value: 
+      objectReference: {fileID: 507345727}
+    - target: {fileID: 5604020400661364386, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+      propertyPath: m_abilityOptions.Array.data[1]
+      value: 
+      objectReference: {fileID: 444363570}
+    - target: {fileID: 5604020400661364386, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+      propertyPath: m_abilityOptions.Array.data[2]
+      value: 
+      objectReference: {fileID: 874309021}
+    - target: {fileID: 5604020400661364386, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+      propertyPath: m_abilityOptions.Array.data[3]
+      value: 
+      objectReference: {fileID: 690818506}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

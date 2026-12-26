@@ -994,7 +994,7 @@ MonoBehaviour:
   m_dialogue: My Phobia Ability....... I actually don't have a good grasp of it yet...
   m_delay: 0.05
   m_pause: 1
-  m_characterSpriteLeft: {fileID: 21300000, guid: 7d509174cb0cf264cbbdab36501ed862, type: 3}
+  m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
   m_imageHolderLeft: {fileID: 485134032}
   m_imageHolderRight: {fileID: 1014727916}
@@ -2540,6 +2540,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e42d05d78d9544e8db30330ba30e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_dialogueType: 1
+  m_bossFightName: TutorialStage
 --- !u!114 &561684230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3809,7 +3811,7 @@ MonoBehaviour:
   m_dialogue: Huh? Huhh??
   m_delay: 0.05
   m_pause: 1
-  m_characterSpriteLeft: {fileID: 21300000, guid: 7d509174cb0cf264cbbdab36501ed862, type: 3}
+  m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
   m_imageHolderLeft: {fileID: 1770951610}
   m_imageHolderRight: {fileID: 507319257}
@@ -7263,6 +7265,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6b4e85933bedc14d8d388f074d55d31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_sceneData: {fileID: 11400000, guid: a2e2bc1901fba4c48acf264ea628343c, type: 2}
 --- !u!4 &1992061626
 Transform:
   m_ObjectHideFlags: 0

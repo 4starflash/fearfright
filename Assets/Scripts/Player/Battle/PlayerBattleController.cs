@@ -55,11 +55,11 @@ public class PlayerBattleController : MonoBehaviour
             // Flip player when turning
             if (m_movementInput.x > 0 && m_flipped)
             {
-                FlipPlayer();
+                //FlipPlayer();
             }
             else if (m_movementInput.x < 0 && !m_flipped)
             {
-                FlipPlayer();
+                //FlipPlayer();
             }
 
             // Z to shoot bullets

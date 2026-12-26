@@ -737,11 +737,11 @@ MonoBehaviour:
   m_rb: {fileID: 2921295455334220634}
   m_target: {fileID: 0}
   m_bossShooter:
+  - {fileID: 3555516712588134885}
+  - {fileID: 2807860831561374963}
+  - {fileID: 5575150904679668576}
   - {fileID: 6560243973031120299}
   - {fileID: 1019241443936182001}
-  - {fileID: 3555516712588134885}
-  - {fileID: 5575150904679668576}
-  - {fileID: 2807860831561374963}
   m_phaseChangePoint:
   - 0.8
   - 0.6

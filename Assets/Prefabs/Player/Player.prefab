@@ -419,7 +419,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentAbility: 0
   m_playerData: {fileID: 11400000, guid: 42ceca6282e03684fac196ea453b976e, type: 2}
-  m_abilityOptions: {fileID: 489199039954698980}
+  m_abilityOptions:
+  - {fileID: 5968097475982620884}
+  - {fileID: 5335777655648385032}
+  - {fileID: 1622571819792379116}
+  - {fileID: 4092117073705627240}
+  m_abilitySprite:
+  - {fileID: 6461421621990611074}
+  - {fileID: 5274551272039475833}
+  - {fileID: 2153524119896140378}
+  - {fileID: 1317409966568060653}
 --- !u!95 &1744242647394934990
 Animator:
   serializedVersion: 5

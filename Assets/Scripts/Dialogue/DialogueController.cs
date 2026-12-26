@@ -5,8 +5,11 @@ using UnityEngine;
 
 public class DialogueController : MonoBehaviour
 {
-    enum DialogueType { School, Battle, StageClear }
+    enum DialogueType { School, PreBossFight, Battle, StageClear }
     [SerializeField] private DialogueType m_dialogueType;
+
+    [Header("Only use if PreBossFight")]
+    [SerializeField] private string m_bossFightName;
 
     public static Action<PlayerSchoolState> OnEndDialogue;
     public static Action<StageState> OnEndBattleDialogue;
@@ -57,15 +60,21 @@ public class DialogueController : MonoBehaviour
             OnEndDialogue?.Invoke(PlayerSchoolState.Idle);
         }
 
-        else if(m_dialogueType == DialogueType.Battle)
+        else if(m_dialogueType == DialogueType.PreBossFight)
+        {
+            Locator.Instance.SceneChanger.RecordCurrentSceneID();
+            Locator.Instance.SceneChanger.LoadSceneByName(m_bossFightName);
+        }
+
+        else if (m_dialogueType == DialogueType.Battle)
         {
             OnEndBattleDialogue?.Invoke(StageState.CombatActive);
         }
 
-        else if(m_dialogueType == DialogueType.StageClear)
+        else if (m_dialogueType == DialogueType.StageClear)
         {
-            //return to school scene
-            Debug.Log("Stage Clear");
+            string sceneToReturnTo = Locator.Instance.SceneChanger.m_sceneData.lastSceneName;
+            Locator.Instance.SceneChanger.LoadSceneByName(sceneToReturnTo);
         }
     }
 }

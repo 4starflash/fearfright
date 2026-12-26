@@ -1,22 +1,34 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.U2D;
 
 public enum AbilitySelection { Up, Right, Down, Left }
 public class PlayerAbilities : MonoBehaviour
 {
     [SerializeField] private AbilitySelection currentAbility;
     [SerializeField] private PlayerBattleData m_playerData;
-    [SerializeField] private GameObject m_abilityOptions;
+    [SerializeField] private GameObject[] m_abilityOptions = new GameObject[4];
+    [SerializeField] private SpriteRenderer[] m_abilitySprite = new SpriteRenderer[4];
 
     public static Action<float> OnEnergyChange;
 
     private void Start()
     {
-        m_abilityOptions.SetActive(false);
+        for (int i = 0; i < m_abilityOptions.Length; i++)
+        {
+            m_abilityOptions[i].SetActive(false);
+            m_abilitySprite[i] = m_abilityOptions[i].GetComponent<SpriteRenderer>();
+
+            if (m_abilitySprite[i] != null)
+            {
+                Color c = m_abilitySprite[i].color;
+                m_abilitySprite[i].color = new Color(c.r, c.g, c.b, 0.2f);
+            }
+        }
     }
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.X))
@@ -35,39 +47,63 @@ public class PlayerAbilities : MonoBehaviour
         }
     }
 
-    //Show ability UI
+    // Show ability UI
     private void ShowAbilityOptions()
     {
-        m_abilityOptions.SetActive(true);
+        for (int i = 0; i < m_abilityOptions.Length; i++)
+            m_abilityOptions[i].SetActive(true);
     }
 
-    //Hide ability UI
+    // Hide ability UI
     private void HideAbilityOptions()
     {
-        m_abilityOptions.SetActive(false);
+        for (int i = 0; i < m_abilityOptions.Length; i++)
+            m_abilityOptions[i].SetActive(false);
     }
 
-    //Select ability using arrow key input while X is held down
+    // Light up selected ability UI
+    private void BrightenSelectedAbility(int ability)
+    {
+        for (int i = 0; i < m_abilityOptions.Length; i++)
+        {
+            Color c = m_abilitySprite[i].color;
+            if (i == ability)
+            {  
+                m_abilitySprite[i].color = new Color(c.r, c.g, c.b, 1f);
+            }
+
+            else
+            {
+                m_abilitySprite[i].color = new Color(c.r, c.g, c.b, 0.2f);
+            }
+        }
+    }
+
+    // Select ability using arrow key input while X is held down
     private void SelectAbility()
     {
         if (Input.GetKeyDown(KeyCode.UpArrow))
         {
             currentAbility = AbilitySelection.Up;
+            BrightenSelectedAbility(0);
         }
 
         else if (Input.GetKeyDown(KeyCode.RightArrow))
         {
             currentAbility = AbilitySelection.Right;
+            BrightenSelectedAbility(1);
         }
 
         else if (Input.GetKeyDown(KeyCode.DownArrow))
         {
             currentAbility = AbilitySelection.Down;
+            BrightenSelectedAbility(2);
         }
 
         else if (Input.GetKeyDown(KeyCode.LeftArrow))
         {
             currentAbility = AbilitySelection.Left;
+            BrightenSelectedAbility(3);
         }
     }
 
