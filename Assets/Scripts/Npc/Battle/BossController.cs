@@ -20,6 +20,7 @@ public abstract class BossController : MonoBehaviour
 
     public static Action<StageState> OnDialoguePartTwo;
     public static Action<StageState> OnBossDead;
+    public static Action OnPhaseChange;
 
     protected virtual void Start()
     {
@@ -56,6 +57,7 @@ public abstract class BossController : MonoBehaviour
     protected abstract void FightingBehavior();
     protected virtual void DeadBehavior()
     {
+        PhaseChangeBehavior();
         OnBossDead?.Invoke(StageState.DialogueActive);
         Debug.Log("Boss is dead");
     }
@@ -90,10 +92,16 @@ public abstract class BossController : MonoBehaviour
         }
     }
 
-    // Allows child classes to invoke this event
+    // Allows child classes to invoke the dialogue part two event
     protected virtual void DialoguePartTwo()
     {
         OnDialoguePartTwo?.Invoke(StageState.DialogueActive);
+    }
+
+    // ALlows child classes to invoke phase change event
+    protected virtual void PhaseChangeBehavior()
+    {
+        OnPhaseChange?.Invoke();
     }
 
     private void OnTriggerEnter2D(Collider2D collider)

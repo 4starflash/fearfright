@@ -93,6 +93,7 @@ public class BookBoss : BossController
         }
         else
         {
+            PhaseChangeBehavior();
             SetCurrentPhase(BossPhase.Second);
         }
     }
@@ -117,6 +118,7 @@ public class BookBoss : BossController
         {
             if(m_bossPhase != BossPhase.Third)
             {
+                PhaseChangeBehavior();
                 SetCurrentPhase(BossPhase.Third);
             }
         }
@@ -125,6 +127,7 @@ public class BookBoss : BossController
         {
             if (m_bossPhase != BossPhase.Fourth)
             {
+                PhaseChangeBehavior();
                 SetCurrentPhase(BossPhase.Fourth);
             }
         }
@@ -133,6 +136,7 @@ public class BookBoss : BossController
         {
             if (m_bossPhase != BossPhase.Fifth)
             {
+                PhaseChangeBehavior();
                 SetCurrentPhase(BossPhase.Fifth);
             }
         }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using Unity.IO.LowLevel.Unsafe;
 
 public class Bullet : MonoBehaviour
 {
@@ -10,8 +11,24 @@ public class Bullet : MonoBehaviour
     [SerializeField] protected bool m_constantSpeed;
     [SerializeField] protected float m_bulletSpeed;
     [SerializeField] protected float m_bulletDuration;
+    [SerializeField] protected bool m_isPlayerBullet;
 
     private float m_timer;
+    private void OnEnable()
+    {
+        if (!m_isPlayerBullet)
+        {
+            BossController.OnPhaseChange += DestroyBullet;
+        }
+    }
+    private void OnDisable()
+    {
+        if (!m_isPlayerBullet)
+        {
+            BossController.OnPhaseChange -= DestroyBullet;
+        }
+    }
+
     private void Update()
     {
         m_timer += Time.deltaTime;

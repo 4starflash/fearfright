@@ -165,3 +165,4 @@ MonoBehaviour:
   m_constantSpeed: 1
   m_bulletSpeed: 15
   m_bulletDuration: 1
+  m_isPlayerBullet: 1
