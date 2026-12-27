@@ -34,6 +34,10 @@ public class PlayerSchoolController : MonoBehaviour
         SetCurrentState(PlayerSchoolState.Idle);
         m_touchingForwardDoor = false;
         m_touchingBackwardDoor = false;
+
+        int playerLayer = LayerMask.NameToLayer("Player");
+        int npcLayer = LayerMask.NameToLayer("Npc");
+        Physics2D.IgnoreLayerCollision(playerLayer, npcLayer, true);
     }
 
     private void OnEnable()

@@ -311,8 +311,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 981028223
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -402,9 +402,12 @@ MonoBehaviour:
   m_playerData: {fileID: 11400000, guid: 42ceca6282e03684fac196ea453b976e, type: 2}
   m_rb: {fileID: 4428800183160321902}
   m_anim: {fileID: 1744242647394934990}
+  m_spriteRenderer: {fileID: 3732419193676656515}
   m_Bullet: {fileID: 6809679016238193444, guid: 397aba5a9aa14564a93c1965f86a950d, type: 3}
   m_firepoint: {fileID: 5509225022323569191}
   m_firingRate: 0.2
+  m_iframesDuration: 3
+  m_numberOfFlashes: 4
 --- !u!114 &5604020400661364386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,6 +432,7 @@ MonoBehaviour:
   - {fileID: 5274551272039475833}
   - {fileID: 2153524119896140378}
   - {fileID: 1317409966568060653}
+  m_abilityPrefab: {fileID: 4911630623753581718, guid: 4def021f11d37524ca9c40afc78bf17c, type: 3}
 --- !u!95 &1744242647394934990
 Animator:
   serializedVersion: 5

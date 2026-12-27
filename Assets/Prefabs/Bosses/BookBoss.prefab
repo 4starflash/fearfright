@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0f93b6a38736df41b70ade4d666e782, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_bulletPrefab: {fileID: 8087461333678329104, guid: 76ae6dcfd5d0e3f489f61705bd69263f, type: 3}
+  m_bulletPrefab: {fileID: 9120891203354497128, guid: 7e2b94b846cc65d4cae1222db8a3c75f, type: 3}
   m_spawnPositions:
   - {x: 2, y: -6}
   - {x: -3, y: -6}
@@ -67,7 +67,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0f93b6a38736df41b70ade4d666e782, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_bulletPrefab: {fileID: 2959668291983934697, guid: 06f2e59e205e2c64b9655968d52c4cec, type: 3}
+  m_bulletPrefab: {fileID: 1186827333676460506, guid: bc8690f332cc12a40be3806bde622ac6, type: 3}
   m_spawnPositions:
   - {x: -1, y: 6}
   - {x: 4, y: 6}
@@ -86,7 +86,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0f93b6a38736df41b70ade4d666e782, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_bulletPrefab: {fileID: 2959668291983934697, guid: 7817e6a986d241d47ab379393a077e59, type: 3}
+  m_bulletPrefab: {fileID: 1932632152439573833, guid: a72da6fc61edc58489fc5d9b26ca5903, type: 3}
   m_spawnPositions:
   - {x: 6, y: 4}
   - {x: 6, y: -2}
@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0f93b6a38736df41b70ade4d666e782, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_bulletPrefab: {fileID: 8087461333678329104, guid: 9f89561b3693cab42b6c2f00037af243, type: 3}
+  m_bulletPrefab: {fileID: 6529237185055132229, guid: 98571f905dbb826469b27cac9fa4a32c, type: 3}
   m_spawnPositions:
   - {x: -6, y: 1}
   - {x: -6, y: -3}
@@ -146,6 +146,7 @@ GameObject:
   - component: {fileID: 8485788036218111490}
   - component: {fileID: 2799560038760469607}
   - component: {fileID: 3171262083556245444}
+  - component: {fileID: 7803775784850779737}
   m_Layer: 0
   m_Name: Book 1
   m_TagString: Untagged
@@ -206,9 +207,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingLayerID: -1369446601
+  m_SortingLayer: 2
+  m_SortingOrder: 0
   m_Sprite: {fileID: 31888041, guid: 533680581ca484e4d889bbf1e78b48f1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -235,14 +236,37 @@ MonoBehaviour:
   m_shooterType: 1
   m_rotationType: 1
   m_aimAtPlayer: 0
-  m_firingRate: 3
-  m_startUpDelay: 1.5
+  m_firingRate: 6
+  m_startUpDelay: -1.5
   m_numberOfBullets: 12
   m_rotationAngle: 15
   m_spreadAngle: 360
   m_radius: 3
   m_firePoint: {fileID: 8485788036218111490}
   m_bulletPrefab: {fileID: 7319371073716629254, guid: b30952ced140227408d6acac66ab1cf6, type: 3}
+--- !u!114 &7803775784850779737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2516631558180084475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bf7a5567db4810469df2eb7010257fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_shooterType: 1
+  m_rotationType: 0
+  m_aimAtPlayer: 1
+  m_firingRate: 6
+  m_startUpDelay: 0
+  m_numberOfBullets: 5
+  m_rotationAngle: 0
+  m_spreadAngle: 120
+  m_radius: 3
+  m_firePoint: {fileID: 8485788036218111490}
+  m_bulletPrefab: {fileID: 3512194432197149081, guid: 2e3e07cd200bc31478a767f61ba2d0d6, type: 3}
 --- !u!1 &2807860831561374963
 GameObject:
   m_ObjectHideFlags: 0
@@ -346,15 +370,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_shooterType: 0
   m_rotationType: 0
-  m_aimAtPlayer: 1
+  m_aimAtPlayer: 0
   m_firingRate: 3
   m_startUpDelay: 0
   m_numberOfBullets: 1
   m_rotationAngle: 0
-  m_spreadAngle: 0
-  m_radius: 3
+  m_spreadAngle: 30
+  m_radius: 1
   m_firePoint: {fileID: 5836472515842782831}
-  m_bulletPrefab: {fileID: 7319371073716629254, guid: e19282a1ac8c3e24caf9ed1b621ed259, type: 3}
+  m_bulletPrefab: {fileID: 6349884989761793724, guid: d70e06a417e278e41a53e78ef49f401c, type: 3}
 --- !u!1 &5575150904679668576
 GameObject:
   m_ObjectHideFlags: 0
@@ -364,9 +388,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7442841736294851808}
-  - component: {fileID: 2989031150759137194}
+  - component: {fileID: 9035175432822160508}
+  - component: {fileID: 1161394396839870129}
+  - component: {fileID: 1540441053547950262}
   m_Layer: 0
-  m_Name: HomingRings
+  m_Name: BigBooks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -387,7 +413,45 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7001464473616468359}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2989031150759137194
+--- !u!114 &9035175432822160508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5575150904679668576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0f93b6a38736df41b70ade4d666e782, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_bulletPrefab: {fileID: 1106716606432681632, guid: 1e0a0223c32cb854e90af9c594d33cbf, type: 3}
+  m_spawnPositions:
+  - {x: -6.5, y: -1.4}
+  - {x: -6.5, y: -3.8}
+  m_delayCycle: 8
+  m_delayPerShot: 1
+  m_shootOnce: 0
+--- !u!114 &1161394396839870129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5575150904679668576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0f93b6a38736df41b70ade4d666e782, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_bulletPrefab: {fileID: 7686615278393794953, guid: 9098bce63e9322641883d6d1069d065a, type: 3}
+  m_spawnPositions:
+  - {x: 6.5, y: 3.8}
+  - {x: 6.5, y: 1.4}
+  m_delayCycle: 8
+  m_delayPerShot: 1
+  m_shootOnce: 0
+--- !u!114 &1540441053547950262
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -399,17 +463,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bf7a5567db4810469df2eb7010257fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_shooterType: 2
+  m_shooterType: 0
   m_rotationType: 0
   m_aimAtPlayer: 0
-  m_firingRate: 1
+  m_firingRate: 4
   m_startUpDelay: 0
-  m_numberOfBullets: 8
+  m_numberOfBullets: 1
   m_rotationAngle: 0
   m_spreadAngle: 30
-  m_radius: 1
+  m_radius: 3
   m_firePoint: {fileID: 7442841736294851808}
-  m_bulletPrefab: {fileID: 1798082597078046651, guid: ff8fea15ff7102b45984f63e64fc34b4, type: 3}
+  m_bulletPrefab: {fileID: 7319371073716629254, guid: e19282a1ac8c3e24caf9ed1b621ed259, type: 3}
 --- !u!1 &6560243973031120299
 GameObject:
   m_ObjectHideFlags: 0
@@ -458,14 +522,14 @@ MonoBehaviour:
   m_shooterType: 1
   m_rotationType: 0
   m_aimAtPlayer: 1
-  m_firingRate: 4
+  m_firingRate: 6
   m_startUpDelay: 0
   m_numberOfBullets: 2
   m_rotationAngle: 0
   m_spreadAngle: 130
   m_radius: 0
   m_firePoint: {fileID: 4141220430357394336}
-  m_bulletPrefab: {fileID: 5386553634886938261, guid: e3dfa31184100c3479344ae03f6ac8df, type: 3}
+  m_bulletPrefab: {fileID: 6280557904038751537, guid: 78ddaa6d13585d747b6e035d720717e1, type: 3}
 --- !u!114 &4763494547953287850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -481,14 +545,14 @@ MonoBehaviour:
   m_shooterType: 0
   m_rotationType: 0
   m_aimAtPlayer: 1
-  m_firingRate: 2
+  m_firingRate: 3
   m_startUpDelay: 0
   m_numberOfBullets: 1
   m_rotationAngle: 0
   m_spreadAngle: 0
   m_radius: 0
   m_firePoint: {fileID: 4141220430357394336}
-  m_bulletPrefab: {fileID: 1220788555636349887, guid: 913e04a633c9ad54cb3d41da452a95fe, type: 3}
+  m_bulletPrefab: {fileID: 6275652578327901625, guid: 715faa9b1aae63d40913745ff41d0c2f, type: 3}
 --- !u!1 &7704620341589065527
 GameObject:
   m_ObjectHideFlags: 0
@@ -500,6 +564,7 @@ GameObject:
   - component: {fileID: 369467261780342075}
   - component: {fileID: 6202141460271050942}
   - component: {fileID: 4316928679411155432}
+  - component: {fileID: 4468774387386079073}
   m_Layer: 0
   m_Name: Book 2
   m_TagString: Untagged
@@ -560,9 +625,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingLayerID: -1369446601
+  m_SortingLayer: 2
+  m_SortingOrder: 0
   m_Sprite: {fileID: 31888041, guid: 533680581ca484e4d889bbf1e78b48f1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -589,14 +654,37 @@ MonoBehaviour:
   m_shooterType: 1
   m_rotationType: 1
   m_aimAtPlayer: 0
-  m_firingRate: 3
-  m_startUpDelay: 0
+  m_firingRate: 6
+  m_startUpDelay: -3
   m_numberOfBullets: 12
   m_rotationAngle: -15
   m_spreadAngle: 360
   m_radius: 3
   m_firePoint: {fileID: 369467261780342075}
   m_bulletPrefab: {fileID: 7319371073716629254, guid: b30952ced140227408d6acac66ab1cf6, type: 3}
+--- !u!114 &4468774387386079073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7704620341589065527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bf7a5567db4810469df2eb7010257fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_shooterType: 1
+  m_rotationType: 0
+  m_aimAtPlayer: 1
+  m_firingRate: 6
+  m_startUpDelay: 0
+  m_numberOfBullets: 5
+  m_rotationAngle: 0
+  m_spreadAngle: 120
+  m_radius: 3
+  m_firePoint: {fileID: 369467261780342075}
+  m_bulletPrefab: {fileID: 3512194432197149081, guid: 2e3e07cd200bc31478a767f61ba2d0d6, type: 3}
 --- !u!1 &8687117431369285142
 GameObject:
   m_ObjectHideFlags: 0
@@ -675,9 +763,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingLayerID: -1369446601
+  m_SortingLayer: 2
+  m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

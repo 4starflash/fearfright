@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1787282345121072852}
   - component: {fileID: 2804205756849298380}
   - component: {fileID: 4268817605917667627}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PlayerSchool
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -202,7 +202,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1539077870421583625}
   - component: {fileID: 3864900309101334818}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ZtoTalk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -262,8 +262,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -263204563
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0.9434642, g: 0.9607843, b: 0.26274514, a: 1}
@@ -286,7 +286,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7441342120415624785}
   - component: {fileID: 4983301409201625828}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ZtoExit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -346,8 +346,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -263204563
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0.9622642, g: 0.26326084, b: 0.26326084, a: 1}
@@ -370,7 +370,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6635751260704190529}
   - component: {fileID: 8229680998543701141}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ZtoEnter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -430,8 +430,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -263204563
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0.59237885, g: 0.26274514, b: 0.9607843, a: 1}
