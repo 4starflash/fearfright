@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
-public enum PlayerState { Idle, Moving, Talking, Dead }
+public enum PlayerState { Combat, Talking, Dead }
 
 public class PlayerBattleController : MonoBehaviour
 {
@@ -31,7 +31,7 @@ public class PlayerBattleController : MonoBehaviour
 
     private void Awake()
     {
-        SetCurrentState(PlayerState.Idle);
+        SetCurrentState(PlayerState.Combat);
     }
 
     private void Start()
@@ -76,15 +76,6 @@ public class PlayerBattleController : MonoBehaviour
 
             if(m_playerData.currentState != PlayerState.Talking)
             {
-                if (m_rb.velocity != Vector2.zero)
-                {
-                    SetCurrentState(PlayerState.Moving);
-                }
-                else if (m_rb.velocity == Vector2.zero)
-                {
-                    SetCurrentState(PlayerState.Idle);
-                }
-
                 if (Input.GetKey(KeyCode.Z))
                 {
                     if (m_timer >= m_firingRate)
@@ -111,11 +102,7 @@ public class PlayerBattleController : MonoBehaviour
 
         switch (m_playerData.currentState)
         {
-            case PlayerState.Idle:
-                m_anim.SetBool("move", false);
-                break;
-            case PlayerState.Moving:
-                m_anim.SetBool("move", true);
+            case PlayerState.Combat:
                 break;
             case PlayerState.Talking:
                 Debug.Log("is talking");

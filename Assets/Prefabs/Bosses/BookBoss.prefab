@@ -128,6 +128,7 @@ MonoBehaviour:
   m_rotationType: 0
   m_aimAtPlayer: 1
   m_firingRate: 5
+  m_startUpDelay: 0
   m_numberOfBullets: 1
   m_rotationAngle: 0
   m_spreadAngle: 0
@@ -207,7 +208,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_Sprite: {fileID: 31888041, guid: 533680581ca484e4d889bbf1e78b48f1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -235,6 +236,7 @@ MonoBehaviour:
   m_rotationType: 1
   m_aimAtPlayer: 0
   m_firingRate: 3
+  m_startUpDelay: 1.5
   m_numberOfBullets: 12
   m_rotationAngle: 15
   m_spreadAngle: 360
@@ -284,6 +286,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5836472515842782831}
   - component: {fileID: 334523853162417724}
+  - component: {fileID: 5742036284943786346}
   m_Layer: 0
   m_Name: MultiShot
   m_TagString: Untagged
@@ -321,13 +324,37 @@ MonoBehaviour:
   m_shooterType: 1
   m_rotationType: 0
   m_aimAtPlayer: 1
-  m_firingRate: 2
-  m_numberOfBullets: 5
+  m_firingRate: 6
+  m_startUpDelay: 0
+  m_numberOfBullets: 4
   m_rotationAngle: 0
   m_spreadAngle: 90
   m_radius: 1
   m_firePoint: {fileID: 5836472515842782831}
   m_bulletPrefab: {fileID: 7319371073716629254, guid: b30952ced140227408d6acac66ab1cf6, type: 3}
+--- !u!114 &5742036284943786346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3555516712588134885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bf7a5567db4810469df2eb7010257fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_shooterType: 0
+  m_rotationType: 0
+  m_aimAtPlayer: 1
+  m_firingRate: 3
+  m_startUpDelay: 0
+  m_numberOfBullets: 1
+  m_rotationAngle: 0
+  m_spreadAngle: 0
+  m_radius: 3
+  m_firePoint: {fileID: 5836472515842782831}
+  m_bulletPrefab: {fileID: 7319371073716629254, guid: e19282a1ac8c3e24caf9ed1b621ed259, type: 3}
 --- !u!1 &5575150904679668576
 GameObject:
   m_ObjectHideFlags: 0
@@ -376,6 +403,7 @@ MonoBehaviour:
   m_rotationType: 0
   m_aimAtPlayer: 0
   m_firingRate: 1
+  m_startUpDelay: 0
   m_numberOfBullets: 8
   m_rotationAngle: 0
   m_spreadAngle: 30
@@ -431,6 +459,7 @@ MonoBehaviour:
   m_rotationType: 0
   m_aimAtPlayer: 1
   m_firingRate: 4
+  m_startUpDelay: 0
   m_numberOfBullets: 2
   m_rotationAngle: 0
   m_spreadAngle: 130
@@ -453,6 +482,7 @@ MonoBehaviour:
   m_rotationType: 0
   m_aimAtPlayer: 1
   m_firingRate: 2
+  m_startUpDelay: 0
   m_numberOfBullets: 1
   m_rotationAngle: 0
   m_spreadAngle: 0
@@ -532,7 +562,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_Sprite: {fileID: 31888041, guid: 533680581ca484e4d889bbf1e78b48f1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -560,6 +590,7 @@ MonoBehaviour:
   m_rotationType: 1
   m_aimAtPlayer: 0
   m_firingRate: 3
+  m_startUpDelay: 0
   m_numberOfBullets: 12
   m_rotationAngle: -15
   m_spreadAngle: 360
@@ -646,7 +677,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

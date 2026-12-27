@@ -4,18 +4,24 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.U2D;
 
-public enum AbilitySelection { Up, Right, Down, Left }
+public enum AbilitySelection { None, Up, Right, Down, Left }
 public class PlayerAbilities : MonoBehaviour
 {
+    [Header("Ability Components")]
     [SerializeField] private AbilitySelection currentAbility;
     [SerializeField] private PlayerBattleData m_playerData;
     [SerializeField] private GameObject[] m_abilityOptions = new GameObject[4];
     [SerializeField] private SpriteRenderer[] m_abilitySprite = new SpriteRenderer[4];
 
+    [Header("Ability Prefabs - test purposes")]
+    [SerializeField] private GameObject m_abilityPrefab;
+
     public static Action<float> OnEnergyChange;
 
     private void Start()
     {
+        currentAbility = AbilitySelection.None;
+
         for (int i = 0; i < m_abilityOptions.Length; i++)
         {
             m_abilityOptions[i].SetActive(false);
@@ -31,19 +37,22 @@ public class PlayerAbilities : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.X))
+        if(m_playerData.currentState == PlayerState.Combat)
         {
-            ShowAbilityOptions();
-        }
+            if (Input.GetKeyDown(KeyCode.X))
+            {
+                ShowAbilityOptions();
+            }
 
-        if (Input.GetKeyUp(KeyCode.X))
-        {
-            CastAbility();
-        }
+            if (Input.GetKeyUp(KeyCode.X))
+            {
+                CastAbility();
+            }
 
-        if (Input.GetKey(KeyCode.X))
-        {
-            SelectAbility();
+            if (Input.GetKey(KeyCode.X))
+            {
+                SelectAbility();
+            }
         }
     }
 
@@ -113,16 +122,16 @@ public class PlayerAbilities : MonoBehaviour
         switch (currentAbility)
         {
             case AbilitySelection.Up:
-                AbilityFlammable();
+                //AbilityFlammable();
                 break;
             case AbilitySelection.Right:
                 AbilityExplosive();
                 break;
             case AbilitySelection.Down:
-                AbilityLowTemperature();
+                //AbilityLowTemperature();
                 break;
             case AbilitySelection.Left:
-                AbilityHighVoltage();
+                //AbilityHighVoltage();
                 break;
         }
 
@@ -147,24 +156,37 @@ public class PlayerAbilities : MonoBehaviour
     public void AbilityFlammable()
     {
         Debug.Log("Fire attack!");
-        UpdateEnergy(-10);
+        if(m_playerData.currentEnergy >= 10)
+        {
+            UpdateEnergy(-10);
+        }
     }
 
     public void AbilityExplosive()
     {
         Debug.Log("Bomb attack!");
-        UpdateEnergy(-50);
+        if (m_playerData.currentEnergy >= 50)
+        {
+            UpdateEnergy(-50);
+            Instantiate(m_abilityPrefab, transform.position, Quaternion.identity);
+        }
     }
 
     public void AbilityHighVoltage()
     {
         Debug.Log("Lightning attack!");
-        UpdateEnergy(-15);
+        if (m_playerData.currentEnergy >= 20)
+        {
+            UpdateEnergy(-10);
+        }
     }
 
     public void AbilityLowTemperature()
     {
         Debug.Log("Ice attack!");
-        UpdateEnergy(-25);
+        if (m_playerData.currentEnergy >= 25)
+        {
+            UpdateEnergy(-25);
+        }
     }
 }

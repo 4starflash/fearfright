@@ -50,3 +50,18 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: PlayerBullet
+    uniqueID: 2770527063
+    locked: 0
+  - name: Boss
+    uniqueID: 2925520695
+    locked: 0
+  - name: Player
+    uniqueID: 981028223
+    locked: 0
+  - name: BossBullet
+    uniqueID: 2581775555
+    locked: 0
+  - name: Border
+    uniqueID: 874852591
+    locked: 0

@@ -76,7 +76,7 @@ public class StageManager : MonoBehaviour
     // Boss next phase is activated when combat state is entered
     private void CombatActive()
     {
-        OnExitDialogue?.Invoke(PlayerState.Idle);
+        OnExitDialogue?.Invoke(PlayerState.Combat);
         OnExitDialogueBoss?.Invoke(BossState.Fighting);
         m_currentlySpeaking = false;
     }

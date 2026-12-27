@@ -93,7 +93,6 @@ public class BookBoss : BossController
         }
         else
         {
-            PhaseChangeBehavior();
             SetCurrentPhase(BossPhase.Second);
         }
     }
@@ -112,6 +111,7 @@ public class BookBoss : BossController
             // Plays the second part of the tutorial before phase 2 begins
             DialoguePartTwo();
             m_phaseTwoStart = true;
+            PhaseChangeBehavior();
         }
 
         else if (m_currentHealthRatio <= m_phaseChangePoint[1] && m_currentHealthRatio > m_phaseChangePoint[2])
