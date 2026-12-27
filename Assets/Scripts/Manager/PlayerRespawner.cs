@@ -11,8 +11,9 @@ public class PlayerRespawner : MonoBehaviour
     [SerializeField] private Transform m_respawnPoint;
     private GameObject m_currentInstance;
 
-    [Header("Player Locator")]
+    [Header("Script References")]
     [SerializeField] private PlayerLocator m_locator;
+    [SerializeField] private SchoolCamera m_schoolCam;
 
     private void Start()
     {
@@ -24,11 +25,16 @@ public class PlayerRespawner : MonoBehaviour
         if (m_currentInstance == null)
         {
             m_currentInstance = Instantiate(m_player, m_respawnPoint.position, Quaternion.identity);
-        }
 
-        if (m_locator != null)
-        {
-            m_locator.SetPlayerReference(m_player);
+            if (m_locator != null)
+            {
+                m_locator.SetPlayerReference(m_currentInstance);
+            }
+
+            if (m_schoolCam != null)
+            {
+                m_schoolCam.SetPlayerReference(m_currentInstance);
+            }
         }
     }
 }
