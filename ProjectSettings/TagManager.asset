@@ -47,6 +47,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 3181624879
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
@@ -64,4 +67,7 @@ TagManager:
     locked: 0
   - name: Border
     uniqueID: 874852591
+    locked: 0
+  - name: Foreground
+    uniqueID: 2267796261
     locked: 0

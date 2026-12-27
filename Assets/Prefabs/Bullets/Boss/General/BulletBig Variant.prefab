@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &7312858552631075053
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3342341684499941269, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3342341684499941269, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3342341684499941269, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3342341684499941269, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3342341684499941269, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3342341684499941269, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3342341684499941269, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3342341684499941269, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3342341684499941269, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3342341684499941269, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4236290767525546003, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_Name
+      value: BulletBig Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 4871777499195204836, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_bulletSpeed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4871777499195204836, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_bulletDuration
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6817252470920860880, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -460146140, guid: 510290a666180fb499d2c09c9ab0a844, type: 3}
+    m_RemovedComponents:
+    - {fileID: 402066823903013651, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4236290767525546003, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      insertIndex: 3
+      addedObject: {fileID: 1644937213656680720}
+  m_SourcePrefab: {fileID: 100100000, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+--- !u!1 &6896746169882388734 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4236290767525546003, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+  m_PrefabInstance: {fileID: 7312858552631075053}
+  m_PrefabAsset: {fileID: 0}
+--- !u!70 &1644937213656680720
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6896746169882388734}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 1.25, y: 1.26}
+  m_Direction: 0
