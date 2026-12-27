@@ -10,15 +10,30 @@ public class PlayerSchoolController : MonoBehaviour
     [SerializeField] private Rigidbody2D m_rb;
     [SerializeField] private Animator m_anim;
 
+    [Header("Player Interact UI")]
+    [SerializeField] private GameObject m_toExit;
+    [SerializeField] private GameObject m_toEnter;
+    [SerializeField] private GameObject m_toTalk;
+
     private Vector2 m_movementInput;
     private bool m_flipped;
     private bool m_canTalk;
 
     private int m_speakingNpcID;
+    private bool m_touchingForwardDoor;
+    private bool m_touchingBackwardDoor;
 
+    private void Awake()
+    {
+        m_toExit.SetActive(false);
+        m_toEnter.SetActive(false);
+        m_toTalk.SetActive(false);
+    }
     private void Start()
     {
         SetCurrentState(PlayerSchoolState.Idle);
+        m_touchingForwardDoor = false;
+        m_touchingBackwardDoor = false;
     }
 
     private void OnEnable()
@@ -58,13 +73,28 @@ public class PlayerSchoolController : MonoBehaviour
                 FlipPlayer();
             }
 
-            if(m_canTalk == true)
+            if (Input.GetKeyDown(KeyCode.Z))
             {
-                if (Input.GetKeyDown(KeyCode.Z))
+                if (m_canTalk)
                 {
                     SetCurrentState(PlayerSchoolState.Talking);
                     Locator.Instance.DialogueActivator.ActivateDialogue(m_speakingNpcID);
                     m_canTalk = false;
+                    m_toTalk.SetActive(false);
+                }
+
+                else if (m_touchingBackwardDoor)
+                {
+                    Locator.Instance.SceneChanger.LoadPreviousScene();
+                    m_touchingBackwardDoor = false;
+                    m_toExit.SetActive(false);
+                }
+
+                else if (m_touchingForwardDoor)
+                {
+                    Locator.Instance.SceneChanger.LoadNextScene();
+                    m_touchingForwardDoor = false;
+                    m_toEnter.SetActive(false);
                 }
             }
         }
@@ -110,6 +140,7 @@ public class PlayerSchoolController : MonoBehaviour
         if (collider.gameObject.CompareTag("Npc"))
         {
             m_canTalk = true;
+            m_toTalk.SetActive(true);
 
             if (collider.TryGetComponent<NpcController>(out NpcController npcController))
             {
@@ -117,13 +148,15 @@ public class PlayerSchoolController : MonoBehaviour
             }
         }
 
-        if (collider.gameObject.CompareTag("ForwardDoor"))
+        else if (collider.gameObject.CompareTag("ForwardDoor"))
         {
-            Locator.Instance.SceneChanger.LoadNextScene();
+            m_touchingForwardDoor = true;
+            m_toEnter.SetActive(true);
         }
         else if (collider.gameObject.CompareTag("BackwardDoor"))
         {
-            Locator.Instance.SceneChanger.LoadPreviousScene();
+            m_touchingBackwardDoor = true;
+            m_toExit.SetActive(false);
         }
     }
 
@@ -132,6 +165,18 @@ public class PlayerSchoolController : MonoBehaviour
         if (collider.gameObject.CompareTag("Npc"))
         {
             m_canTalk = false;
+            m_toTalk.SetActive(false);
+        }
+
+        else if (collider.gameObject.CompareTag("ForwardDoor"))
+        {
+            m_touchingForwardDoor = false;
+            m_toEnter.SetActive(false);
+        }
+        else if (collider.gameObject.CompareTag("BackwardDoor"))
+        {
+            m_touchingBackwardDoor = false;
+            m_toExit.SetActive(false);
         }
     }
 }

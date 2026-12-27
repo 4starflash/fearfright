@@ -250,7 +250,7 @@ GameObject:
   - component: {fileID: 5604020400661364386}
   - component: {fileID: 1744242647394934990}
   m_Layer: 0
-  m_Name: Player
+  m_Name: PlayerBattle
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
