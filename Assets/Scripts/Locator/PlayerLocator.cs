@@ -14,8 +14,11 @@ public class PlayerLocator : MonoBehaviour
             return;
         }
         Instance = this;
+    }
 
-        PlayerBattleObject = GameObject.FindWithTag("Player");
+    public void SetPlayerReference(GameObject playerObject)
+    {
+        PlayerBattleObject = playerObject;
         PlayerBattleController = PlayerBattleObject.GetComponent<PlayerBattleController>();
     }
 }

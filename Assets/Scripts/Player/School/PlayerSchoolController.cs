@@ -128,6 +128,15 @@ public class PlayerSchoolController : MonoBehaviour
         Vector3 localScale = transform.localScale;
         localScale.x *= -1;
         transform.localScale = localScale;
+
+        //flip interact UI
+        Vector3 doorUIScale = m_toDoor.transform.localScale;
+        doorUIScale.x *= -1;
+        m_toDoor.transform.localScale = doorUIScale;
+
+        Vector3 talkUIScale = m_toTalk.transform.localScale;
+        talkUIScale.x *= -1;
+        m_toTalk.transform.localScale = talkUIScale;
     }
 
     private void OnTriggerEnter2D(Collider2D collider)

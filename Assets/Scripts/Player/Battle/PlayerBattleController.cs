@@ -31,7 +31,7 @@ public class PlayerBattleController : MonoBehaviour
 
     private void Awake()
     {
-        SetCurrentState(PlayerState.Combat);
+        SetCurrentState(PlayerState.Talking);
     }
 
     private void Start()
