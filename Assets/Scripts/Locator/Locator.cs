@@ -5,6 +5,7 @@ public class Locator : MonoBehaviour
     public static Locator Instance { get; private set; }
     public DialogueActivator DialogueActivator { get; private set; }
     public SceneChanger SceneChanger { get; private set; }
+    public PlayerRespawner PlayerRespawner { get; private set; }
 
     private void Awake()
     {
@@ -20,6 +21,9 @@ public class Locator : MonoBehaviour
 
         GameObject SceneChangerObject = GameObject.FindWithTag("GameController");
         SceneChanger = SceneChangerObject.GetComponent<SceneChanger>();
+
+        GameObject PlayerRespawnerObject = GameObject.FindWithTag("GameController");
+        PlayerRespawner = PlayerRespawnerObject.GetComponent<PlayerRespawner>();
 
     }
 }

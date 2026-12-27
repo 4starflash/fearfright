@@ -11,7 +11,8 @@ public class PlayerSchoolController : MonoBehaviour
     [SerializeField] private Animator m_anim;
 
     [Header("Player Interact UI")]
-    [SerializeField] private GameObject m_toDoor;
+    [SerializeField] private GameObject m_toEnter;
+    [SerializeField] private GameObject m_toExit;
     [SerializeField] private GameObject m_toTalk;
 
     private Vector2 m_movementInput;
@@ -19,17 +20,19 @@ public class PlayerSchoolController : MonoBehaviour
     private bool m_canTalk;
 
     private int m_speakingNpcID;
-    private bool m_touchingDoor;
+    private bool m_touchingEnter;
+    private bool m_touchingExit;
 
     private void Awake()
     {
-        m_toDoor.SetActive(false);
+        m_toEnter.SetActive(false);
         m_toTalk.SetActive(false);
     }
     private void Start()
     {
         SetCurrentState(PlayerSchoolState.Idle);
-        m_touchingDoor = false;
+        m_touchingEnter = false;
+        m_touchingExit = false;
 
         int playerLayer = LayerMask.NameToLayer("Player");
         int npcLayer = LayerMask.NameToLayer("Npc");
@@ -85,11 +88,21 @@ public class PlayerSchoolController : MonoBehaviour
                     m_toTalk.SetActive(false);
                 }
 
-                else if (m_touchingDoor)
+                else if (m_touchingEnter)
                 {
+                    Locator.Instance.PlayerRespawner.StorePlayerPos(transform.position);
+                    Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.Entering);
                     Locator.Instance.SceneChanger.LoadSceneByName(m_playerData.currentDoorScene);
-                    m_touchingDoor = false;
-                    m_toDoor.SetActive(false);
+                    m_touchingEnter = false;
+                    m_toEnter.SetActive(false);
+                }
+
+                else if (m_touchingExit)
+                {
+                    Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.Exiting);
+                    Locator.Instance.SceneChanger.LoadSceneByName(m_playerData.currentDoorScene);
+                    m_touchingExit = false;
+                    m_toExit.SetActive(false);
                 }
             }
         }
@@ -130,9 +143,9 @@ public class PlayerSchoolController : MonoBehaviour
         transform.localScale = localScale;
 
         //flip interact UI
-        Vector3 doorUIScale = m_toDoor.transform.localScale;
+        Vector3 doorUIScale = m_toEnter.transform.localScale;
         doorUIScale.x *= -1;
-        m_toDoor.transform.localScale = doorUIScale;
+        m_toEnter.transform.localScale = doorUIScale;
 
         Vector3 talkUIScale = m_toTalk.transform.localScale;
         talkUIScale.x *= -1;
@@ -152,10 +165,16 @@ public class PlayerSchoolController : MonoBehaviour
             }
         }
 
-        else if (collider.gameObject.CompareTag("Door"))
+        else if (collider.gameObject.CompareTag("EnterDoor"))
         {
-            m_touchingDoor = true;
-            m_toDoor.SetActive(true);
+            m_touchingEnter = true;
+            m_toEnter.SetActive(true);
+        }
+
+        else if (collider.gameObject.CompareTag("ExitDoor"))
+        {
+            m_touchingExit = true;
+            m_toExit.SetActive(true);
         }
     }
 
@@ -167,10 +186,16 @@ public class PlayerSchoolController : MonoBehaviour
             m_toTalk.SetActive(false);
         }
 
-        else if (collider.gameObject.CompareTag("Door"))
+        else if (collider.gameObject.CompareTag("EnterDoor"))
         {
-            m_touchingDoor = false;
-            m_toDoor.SetActive(false);
+            m_touchingEnter = false;
+            m_toEnter.SetActive(false);
+        }
+
+        else if (collider.gameObject.CompareTag("ExitDoor"))
+        {
+            m_touchingExit = false;
+            m_toExit.SetActive(false);
         }
     }
 

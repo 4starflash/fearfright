@@ -12,6 +12,8 @@ TagManager:
   - PlayerBullet
   - PlayerAbility
   - Door
+  - EnterDoor
+  - ExitDoor
   layers:
   - Default
   - TransparentFX

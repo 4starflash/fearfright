@@ -6985,7 +6985,7 @@ GameObject:
   - component: {fileID: 929942451}
   m_Layer: 0
   m_Name: Door
-  m_TagString: Door
+  m_TagString: ExitDoor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7048,7 +7048,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_currentState: 0
-  m_doorSceneName: RoomTest
+  m_doorSceneName: HallwayWingA
 --- !u!212 &929942453
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -9026,6 +9026,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_player: {fileID: 1085953626282772538, guid: 675dad18186bdc1478a099a4848aaf47, type: 3}
   m_respawnPoint: {fileID: 468773351}
+  m_respawnerData: {fileID: 11400000, guid: f021f3d21541aa040a2c1c7b42f482c7, type: 2}
+  m_locator: {fileID: 0}
+  m_schoolCam: {fileID: 0}
 --- !u!1 &1297694829
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+
+public enum RespawnerState { Entering, Exiting }
 
 public class PlayerRespawner : MonoBehaviour
 {
@@ -11,7 +11,8 @@ public class PlayerRespawner : MonoBehaviour
     [SerializeField] private Transform m_respawnPoint;
     private GameObject m_currentInstance;
 
-    [Header("Script References")]
+    [Header("References")]
+    [SerializeField] private RespawnerData m_respawnerData;
     [SerializeField] private PlayerLocator m_locator;
     [SerializeField] private SchoolCamera m_schoolCam;
 
@@ -24,17 +25,40 @@ public class PlayerRespawner : MonoBehaviour
     {
         if (m_currentInstance == null)
         {
-            m_currentInstance = Instantiate(m_player, m_respawnPoint.position, Quaternion.identity);
-
-            if (m_locator != null)
+            if(m_respawnerData.currentState == RespawnerState.Entering)
             {
-                m_locator.SetPlayerReference(m_currentInstance);
+                m_currentInstance = Instantiate(m_player, m_respawnPoint.position, Quaternion.identity);
             }
 
-            if (m_schoolCam != null)
+            else if(m_respawnerData.currentState == RespawnerState.Exiting)
             {
-                m_schoolCam.SetPlayerReference(m_currentInstance);
+                m_currentInstance = Instantiate(m_player, m_respawnerData.currentPlayerPos, Quaternion.identity);
             }
+
+            SetReference();
         }
+    }
+
+    private void SetReference()
+    {
+        if (m_locator != null)
+        {
+            m_locator.SetPlayerReference(m_currentInstance);
+        }
+
+        if (m_schoolCam != null)
+        {
+            m_schoolCam.SetPlayerReference(m_currentInstance);
+        }
+    }
+
+    public void SetCurrentState(RespawnerState state)
+    {
+        m_respawnerData.currentState = state;
+    }
+
+    public void StorePlayerPos(Vector3 pos)
+    {
+        m_respawnerData.currentPlayerPos = pos;
     }
 }
