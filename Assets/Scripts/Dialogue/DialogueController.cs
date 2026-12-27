@@ -62,7 +62,7 @@ public class DialogueController : MonoBehaviour
 
         else if(m_dialogueType == DialogueType.PreBossFight)
         {
-            Locator.Instance.SceneChanger.RecordCurrentSceneID();
+            Locator.Instance.SceneChanger.RecordCurrentSceneName();
             Locator.Instance.SceneChanger.LoadSceneByName(m_bossFightName);
         }
 

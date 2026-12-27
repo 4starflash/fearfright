@@ -11,8 +11,7 @@ public class PlayerSchoolController : MonoBehaviour
     [SerializeField] private Animator m_anim;
 
     [Header("Player Interact UI")]
-    [SerializeField] private GameObject m_toExit;
-    [SerializeField] private GameObject m_toEnter;
+    [SerializeField] private GameObject m_toDoor;
     [SerializeField] private GameObject m_toTalk;
 
     private Vector2 m_movementInput;
@@ -20,20 +19,17 @@ public class PlayerSchoolController : MonoBehaviour
     private bool m_canTalk;
 
     private int m_speakingNpcID;
-    private bool m_touchingForwardDoor;
-    private bool m_touchingBackwardDoor;
+    private bool m_touchingDoor;
 
     private void Awake()
     {
-        m_toExit.SetActive(false);
-        m_toEnter.SetActive(false);
+        m_toDoor.SetActive(false);
         m_toTalk.SetActive(false);
     }
     private void Start()
     {
         SetCurrentState(PlayerSchoolState.Idle);
-        m_touchingForwardDoor = false;
-        m_touchingBackwardDoor = false;
+        m_touchingDoor = false;
 
         int playerLayer = LayerMask.NameToLayer("Player");
         int npcLayer = LayerMask.NameToLayer("Npc");
@@ -43,11 +39,13 @@ public class PlayerSchoolController : MonoBehaviour
     private void OnEnable()
     {
         DialogueController.OnEndDialogue += SetCurrentState;
+        DoorController.OnContact += GetDoorSceneName;
     }
 
     private void OnDisable()
     {
         DialogueController.OnEndDialogue -= SetCurrentState;
+        DoorController.OnContact -= GetDoorSceneName;
     }
 
     private void Update()
@@ -87,18 +85,11 @@ public class PlayerSchoolController : MonoBehaviour
                     m_toTalk.SetActive(false);
                 }
 
-                else if (m_touchingBackwardDoor)
+                else if (m_touchingDoor)
                 {
-                    Locator.Instance.SceneChanger.LoadPreviousScene();
-                    m_touchingBackwardDoor = false;
-                    m_toExit.SetActive(false);
-                }
-
-                else if (m_touchingForwardDoor)
-                {
-                    Locator.Instance.SceneChanger.LoadNextScene();
-                    m_touchingForwardDoor = false;
-                    m_toEnter.SetActive(false);
+                    Locator.Instance.SceneChanger.LoadSceneByName(m_playerData.currentDoorScene);
+                    m_touchingDoor = false;
+                    m_toDoor.SetActive(false);
                 }
             }
         }
@@ -152,15 +143,10 @@ public class PlayerSchoolController : MonoBehaviour
             }
         }
 
-        else if (collider.gameObject.CompareTag("ForwardDoor"))
+        else if (collider.gameObject.CompareTag("Door"))
         {
-            m_touchingForwardDoor = true;
-            m_toEnter.SetActive(true);
-        }
-        else if (collider.gameObject.CompareTag("BackwardDoor"))
-        {
-            m_touchingBackwardDoor = true;
-            m_toExit.SetActive(false);
+            m_touchingDoor = true;
+            m_toDoor.SetActive(true);
         }
     }
 
@@ -172,15 +158,16 @@ public class PlayerSchoolController : MonoBehaviour
             m_toTalk.SetActive(false);
         }
 
-        else if (collider.gameObject.CompareTag("ForwardDoor"))
+        else if (collider.gameObject.CompareTag("Door"))
         {
-            m_touchingForwardDoor = false;
-            m_toEnter.SetActive(false);
+            m_touchingDoor = false;
+            m_toDoor.SetActive(false);
         }
-        else if (collider.gameObject.CompareTag("BackwardDoor"))
-        {
-            m_touchingBackwardDoor = false;
-            m_toExit.SetActive(false);
-        }
+    }
+
+    // gets the scene corresponding to the door within range
+    private void GetDoorSceneName(string doorName)
+    {
+        m_playerData.currentDoorScene = doorName;
     }
 }

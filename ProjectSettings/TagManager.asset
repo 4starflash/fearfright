@@ -9,10 +9,9 @@ TagManager:
   - DamageSource
   - Npc
   - UI
-  - ForwardDoor
-  - BackwardDoor
   - PlayerBullet
   - PlayerAbility
+  - Door
   layers:
   - Default
   - TransparentFX

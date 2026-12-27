@@ -2824,7 +2824,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
-  m_ApplyToSortingLayers: 2fbea3bd0000000057e322a537e75fae7f4d793ac3c4e299ef30253425d32b87
+  m_ApplyToSortingLayers: 2fbea3bd0000000057e322a537e75fae7f4d793ac3c4e299ef30253425d32b872dd14ff0
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -7865,9 +7865,10 @@ GameObject:
   - component: {fileID: 1862857739}
   - component: {fileID: 1862857738}
   - component: {fileID: 1862857737}
+  - component: {fileID: 1862857740}
   m_Layer: 0
-  m_Name: ForwardDoor
-  m_TagString: ForwardDoor
+  m_Name: Door
+  m_TagString: Door
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7974,6 +7975,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1862857740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1862857736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ababe742cb535cc41948f51f103795a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_currentState: 0
+  m_doorSceneName: RoomTest 1
 --- !u!1001 &1879552079
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8244,6 +8259,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6883261231010408352, guid: c350d40419b3fff498fbbda2b301ce62, type: 3}
   m_PrefabInstance: {fileID: 1996419484}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2002186548 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2444858296008104864, guid: 675dad18186bdc1478a099a4848aaf47, type: 3}
+  m_PrefabInstance: {fileID: 6938265860620333618}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2011915430
 GameObject:
@@ -9601,6 +9621,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2444858296008104864, guid: 675dad18186bdc1478a099a4848aaf47, type: 3}
+      propertyPath: m_Name
+      value: ZtoDoor
+      objectReference: {fileID: 0}
+    - target: {fileID: 2804205756849298380, guid: 675dad18186bdc1478a099a4848aaf47, type: 3}
+      propertyPath: m_toDoor
+      value: 
+      objectReference: {fileID: 2002186548}
     - target: {fileID: 7216179373384455548, guid: 675dad18186bdc1478a099a4848aaf47, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.86

@@ -4581,7 +4581,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
-  m_ApplyToSortingLayers: 2fbea3bd0000000057e322a537e75fae7f4d793ac3c4e299ef30253425d32b87
+  m_ApplyToSortingLayers: 2fbea3bd0000000057e322a537e75fae7f4d793ac3c4e299ef30253425d32b872dd14ff0
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -8913,7 +8913,7 @@ GameObject:
   - component: {fileID: 1262048289}
   m_Layer: 0
   m_Name: BackwardDoor
-  m_TagString: BackwardDoor
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
