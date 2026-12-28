@@ -6,14 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/HallwayWingA.unity
+    guid: 6c6468c18beb43a4a9b30c60a7baab31
+  - enabled: 1
     path: Assets/Scenes/ClassA1.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
     path: Assets/Scenes/ClassA2.unity
     guid: e2ce935832a62af49bf83e86c3f35235
-  - enabled: 1
-    path: Assets/Scenes/HallwayWingA.unity
-    guid: 6c6468c18beb43a4a9b30c60a7baab31
   - enabled: 1
     path: Assets/Scenes/TutorialStage.unity
     guid: 88862a81726292e4285b3454ff12e465

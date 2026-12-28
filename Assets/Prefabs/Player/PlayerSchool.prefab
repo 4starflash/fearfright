@@ -80,7 +80,7 @@ SpriteRenderer:
   m_SortingLayerID: 981028223
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: -9095717837082945937, guid: bd3cb4af8406d4436a2ae8c2aafe1f8d, type: 3}
+  m_Sprite: {fileID: 283904779, guid: 7a6faf48d0012e6438750847916c8b20, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -150,8 +150,8 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 2}
+  m_Offset: {x: -0.09308386, y: -0.09997916}
+  m_Size: {x: 1.1861677, y: 2.875678}
   m_Direction: 0
 --- !u!114 &2804205756849298380
 MonoBehaviour:

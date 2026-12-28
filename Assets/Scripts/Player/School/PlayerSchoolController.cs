@@ -143,9 +143,13 @@ public class PlayerSchoolController : MonoBehaviour
         transform.localScale = localScale;
 
         //flip interact UI
-        Vector3 doorUIScale = m_toEnter.transform.localScale;
-        doorUIScale.x *= -1;
-        m_toEnter.transform.localScale = doorUIScale;
+        Vector3 enterUIScale = m_toEnter.transform.localScale;
+        enterUIScale.x *= -1;
+        m_toEnter.transform.localScale = enterUIScale;
+
+        Vector3 exitUIScale = m_toExit.transform.localScale;
+        exitUIScale.x *= -1;
+        m_toExit.transform.localScale = exitUIScale;
 
         Vector3 talkUIScale = m_toTalk.transform.localScale;
         talkUIScale.x *= -1;
