@@ -477,8 +477,8 @@ MonoBehaviour:
   m_dialogue: CLASS RANKING #197????
   m_delay: 0.03
   m_pause: 1
-  m_characterSpriteLeft: {fileID: 21300000, guid: 7d509174cb0cf264cbbdab36501ed862, type: 3}
-  m_characterSpriteRight: {fileID: 21300000, guid: 5d6fb4929fdad8643bfdae63f856a381, type: 3}
+  m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
+  m_characterSpriteRight: {fileID: 1270538522, guid: ace29fa5a4af6a1418b2d7421695943e, type: 3}
   m_imageHolderLeft: {fileID: 1075093762}
   m_imageHolderRight: {fileID: 1590978494}
   m_brightness: 0.5
@@ -1127,7 +1127,7 @@ MonoBehaviour:
   m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
-  m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
+  m_characterSpriteRight: {fileID: 21300000, guid: 5d6fb4929fdad8643bfdae63f856a381, type: 3}
   m_imageHolderLeft: {fileID: 485134032}
   m_imageHolderRight: {fileID: 1014727916}
   m_brightness: 0.5
@@ -3029,7 +3029,7 @@ MonoBehaviour:
     keep up.
   m_delay: 0.03
   m_pause: 1
-  m_characterSpriteLeft: {fileID: 21300000, guid: 7d509174cb0cf264cbbdab36501ed862, type: 3}
+  m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
   m_imageHolderLeft: {fileID: 556905837}
   m_imageHolderRight: {fileID: 715259811}
@@ -6220,7 +6220,7 @@ MonoBehaviour:
   m_dialogue: Oh look. One person scored lower than you. How peculiar.
   m_delay: 0.03
   m_pause: 1
-  m_characterSpriteLeft: {fileID: 21300000, guid: 7d509174cb0cf264cbbdab36501ed862, type: 3}
+  m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: aae89df7129d79342a6fe82d1b6955a2, type: 3}
   m_imageHolderLeft: {fileID: 1489228603}
   m_imageHolderRight: {fileID: 1159259259}
@@ -7460,7 +7460,7 @@ MonoBehaviour:
   m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 1b13cd5234b717f439cd86a3a5f7168a, type: 3}
-  m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
+  m_characterSpriteRight: {fileID: 21300000, guid: 5d6fb4929fdad8643bfdae63f856a381, type: 3}
   m_imageHolderLeft: {fileID: 1048190951}
   m_imageHolderRight: {fileID: 1547489579}
   m_brightness: 0.5
@@ -7674,7 +7674,7 @@ MonoBehaviour:
   m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 8350bd28e176e954992526842ba7d617, type: 3}
-  m_characterSpriteRight: {fileID: 21300000, guid: 5d6fb4929fdad8643bfdae63f856a381, type: 3}
+  m_characterSpriteRight: {fileID: 1270538522, guid: ace29fa5a4af6a1418b2d7421695943e, type: 3}
   m_imageHolderLeft: {fileID: 1544113881}
   m_imageHolderRight: {fileID: 28624636}
   m_brightness: 0.5
