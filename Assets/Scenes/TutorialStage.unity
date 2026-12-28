@@ -8865,7 +8865,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_player: {fileID: 4994698362685293805, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
   m_respawnPoint: {fileID: 1720654039}
+  m_respawnerData: {fileID: 11400000, guid: f021f3d21541aa040a2c1c7b42f482c7, type: 2}
   m_locator: {fileID: 600170655}
+  m_schoolCam: {fileID: 0}
 --- !u!1 &2091959224
 GameObject:
   m_ObjectHideFlags: 0

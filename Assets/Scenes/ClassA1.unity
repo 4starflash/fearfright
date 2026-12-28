@@ -8218,6 +8218,8 @@ MonoBehaviour:
   m_respawnerData: {fileID: 11400000, guid: f021f3d21541aa040a2c1c7b42f482c7, type: 2}
   m_locator: {fileID: 0}
   m_schoolCam: {fileID: 0}
+  m_dialogueController: {fileID: 561684229}
+  m_resetPlayerPos: 0
 --- !u!1001 &1996419484
 PrefabInstance:
   m_ObjectHideFlags: 0

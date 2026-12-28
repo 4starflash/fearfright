@@ -7631,6 +7631,8 @@ MonoBehaviour:
   m_respawnerData: {fileID: 11400000, guid: f021f3d21541aa040a2c1c7b42f482c7, type: 2}
   m_locator: {fileID: 0}
   m_schoolCam: {fileID: 519420033}
+  m_dialogueController: {fileID: 561684229}
+  m_resetPlayerPos: 0
 --- !u!1 &2032615442
 GameObject:
   m_ObjectHideFlags: 0

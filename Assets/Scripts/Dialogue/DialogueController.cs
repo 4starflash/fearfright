@@ -10,6 +10,7 @@ public class DialogueController : MonoBehaviour
 
     [Header("Only use if PreBossFight")]
     [SerializeField] private string m_bossFightName;
+    private GameObject m_playerGameObject;
 
     public static Action<PlayerSchoolState> OnEndDialogue;
     public static Action<StageState> OnEndBattleDialogue;
@@ -62,6 +63,8 @@ public class DialogueController : MonoBehaviour
 
         else if(m_dialogueType == DialogueType.PreBossFight)
         {
+            Locator.Instance.PlayerRespawner.StorePlayerPosBeforeBoss(m_playerGameObject.transform.position); //player will respawn at this point when they return from battle scene
+            Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.Entering);
             Locator.Instance.SceneChanger.RecordCurrentSceneName();
             Locator.Instance.SceneChanger.LoadSceneByName(m_bossFightName);
         }
@@ -73,8 +76,14 @@ public class DialogueController : MonoBehaviour
 
         else if (m_dialogueType == DialogueType.StageClear)
         {
+            Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.EndingBattle);
             string sceneToReturnTo = Locator.Instance.SceneChanger.m_sceneData.lastSceneName;
             Locator.Instance.SceneChanger.LoadSceneByName(sceneToReturnTo);
         }
+    }
+
+    public void SetPlayerReference(GameObject playerObject)
+    {
+        m_playerGameObject = playerObject;
     }
 }

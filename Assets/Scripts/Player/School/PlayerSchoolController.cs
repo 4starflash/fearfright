@@ -90,7 +90,7 @@ public class PlayerSchoolController : MonoBehaviour
 
                 else if (m_touchingEnter)
                 {
-                    Locator.Instance.PlayerRespawner.StorePlayerPos(transform.position);
+                    Locator.Instance.PlayerRespawner.StorePlayerPos(transform.position); //player will respawn at this point when they leave entered room
                     Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.Entering);
                     Locator.Instance.SceneChanger.LoadSceneByName(m_playerData.currentDoorScene);
                     m_touchingEnter = false;
