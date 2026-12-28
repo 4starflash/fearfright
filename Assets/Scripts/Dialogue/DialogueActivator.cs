@@ -10,5 +10,4 @@ public class DialogueActivator : MonoBehaviour
     {
         m_dialogueBox[npcID].SetActive(true);
     }
-
 }

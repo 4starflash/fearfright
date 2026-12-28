@@ -309,7 +309,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 622470394}
   m_dialogue: 'Watch my attacks closely and try to avoid getting hit. (Use arrow
     keys to move). '
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -680,7 +680,7 @@ GameObject:
   - component: {fileID: 143519069}
   - component: {fileID: 143519068}
   m_Layer: 5
-  m_Name: Tutorial Part 2
+  m_Name: Part 2 Dialogue
   m_TagString: UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -720,7 +720,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 526613860, guid: 35c889be4de88f0489453afa8cc71539, type: 3}
+  m_Sprite: {fileID: 262310538, guid: f6df0128051e51d48a6239ebe618f2a3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -817,7 +817,7 @@ MonoBehaviour:
   m_speakerName: Moneita Symbolophobia
   m_nameTag: {fileID: 1081245144}
   m_dialogue: W-what?
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: a2052f833b1cc1a4cba685c9812fdcea, type: 3}
@@ -1803,7 +1803,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 1454482976}
   m_dialogue: Hmmm. Not bad Monnie! But if you think this is the extent of my abilities,
     you'd be wrong. Perhaps it's time you used your Phobia Ability?
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 8350bd28e176e954992526842ba7d617, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: aae89df7129d79342a6fe82d1b6955a2, type: 3}
@@ -2343,7 +2343,7 @@ MonoBehaviour:
   m_speakerName: Moneita Symbolophobia
   m_nameTag: {fileID: 188279849}
   m_dialogue: Yes! I beat Bell!
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 1b13cd5234b717f439cd86a3a5f7168a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: aae89df7129d79342a6fe82d1b6955a2, type: 3}
@@ -2936,7 +2936,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 1349815359}
   m_dialogue: You charred my jacket. I will be purchasing a replacement with your
     card later.
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 1b13cd5234b717f439cd86a3a5f7168a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: a2052f833b1cc1a4cba685c9812fdcea, type: 3}
@@ -3239,7 +3239,7 @@ GameObject:
   - component: {fileID: 794431420}
   - component: {fileID: 794431419}
   m_Layer: 5
-  m_Name: Tutorial Part 1
+  m_Name: Part 1 Dialogue
   m_TagString: UI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3302,7 +3302,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 526613860, guid: 35c889be4de88f0489453afa8cc71539, type: 3}
+  m_Sprite: {fileID: 262310538, guid: f6df0128051e51d48a6239ebe618f2a3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3457,7 +3457,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 1862497818}
   m_dialogue: Alright, uhh I think I know how to do it! Prepare yourself, foolish
     book fairy!
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 8350bd28e176e954992526842ba7d617, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: aae89df7129d79342a6fe82d1b6955a2, type: 3}
@@ -3912,7 +3912,7 @@ MonoBehaviour:
   m_speakerName: Moneita Symbolophobia
   m_nameTag: {fileID: 1272698797}
   m_dialogue: Wait! We're going to fight?
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -4929,7 +4929,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 1423912712}
   m_dialogue: Oh, and do not forget to throw in your own attacks. Hmm? Don't worry,
     I can handle a bit of heat just fine. (Hold Z to shoot bullets).
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -6794,7 +6794,7 @@ MonoBehaviour:
   m_speakerName: Bellisa Bibliophobia
   m_nameTag: {fileID: 1707219746}
   m_dialogue: Hmmm. Looks like you are of passing skill at the very least. But...
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 1b13cd5234b717f439cd86a3a5f7168a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: aae89df7129d79342a6fe82d1b6955a2, type: 3}
@@ -7272,7 +7272,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 1533737052}
   m_dialogue: "F-foolish book fairy? Then, I will show you... the fear evoked by
     the \u03B2\u03B9\u03B2\u03BB\u03AF\u03BF!"
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 8350bd28e176e954992526842ba7d617, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 5d6fb4929fdad8643bfdae63f856a381, type: 3}
@@ -7826,7 +7826,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 526613860, guid: 35c889be4de88f0489453afa8cc71539, type: 3}
+  m_Sprite: {fileID: 262310538, guid: f6df0128051e51d48a6239ebe618f2a3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8118,7 +8118,7 @@ MonoBehaviour:
   m_dialogue: Why of course. What better way to sharpen one's skill than a friendly
     spar with a familiar face? Now... I suppose you could use a bit of a refresher
     on the basics.
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -8225,7 +8225,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 808398342}
   m_dialogue: (Hold X and use the arrow keys to select an ability. Release X to fire
     the ability. This will consume MP).
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 8350bd28e176e954992526842ba7d617, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: aae89df7129d79342a6fe82d1b6955a2, type: 3}
@@ -8412,7 +8412,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 2022452347}
   m_dialogue: This is non-negotiable. Accept the future which has been etched in
     the stars.
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -8868,6 +8868,8 @@ MonoBehaviour:
   m_respawnerData: {fileID: 11400000, guid: f021f3d21541aa040a2c1c7b42f482c7, type: 2}
   m_locator: {fileID: 600170655}
   m_schoolCam: {fileID: 0}
+  m_dialogueController: {fileID: 0}
+  m_resetPlayerPos: 0
 --- !u!1 &2091959224
 GameObject:
   m_ObjectHideFlags: 0

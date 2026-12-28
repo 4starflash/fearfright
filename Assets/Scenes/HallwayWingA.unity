@@ -475,7 +475,7 @@ MonoBehaviour:
   m_speakerName: Moneita Symbolophobia
   m_nameTag: {fileID: 560146541}
   m_dialogue: CLASS RANKING #197????
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 7d509174cb0cf264cbbdab36501ed862, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 5d6fb4929fdad8643bfdae63f856a381, type: 3}
@@ -839,7 +839,7 @@ MonoBehaviour:
   m_speakerName: Moneita Symbolophobia
   m_nameTag: {fileID: 1256901090}
   m_dialogue: Bell! You're the best! Please tell me how to raise my ranking!
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 1b13cd5234b717f439cd86a3a5f7168a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -947,7 +947,7 @@ MonoBehaviour:
   m_dialogue: ...Get kicked out of the academy for your disappointingly poor performance?
     Yes. But that is only if you continue to score this absurdely low until the end
     of the year.
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 7d509174cb0cf264cbbdab36501ed862, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -1053,7 +1053,7 @@ MonoBehaviour:
   m_speakerName: Moneita Symbolophobia
   m_nameTag: {fileID: 281934209}
   m_dialogue: My Phobia Ability....... I actually don't have a good grasp of it yet...
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -2430,7 +2430,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 561684227}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2467,8 +2467,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e42d05d78d9544e8db30330ba30e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_dialogueType: 1
-  m_bossFightName: TutorialStage
+  m_dialogueType: 0
+  m_bossFightName: 
 --- !u!114 &561684230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2489,7 +2489,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 526613860, guid: 35c889be4de88f0489453afa8cc71539, type: 3}
+  m_Sprite: {fileID: 262310538, guid: f6df0128051e51d48a6239ebe618f2a3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2745,7 +2745,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 60015976}
   m_dialogue: Hmmm. Perhaps you can learn a thing or two from me, assuming you can
     keep up.
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 7d509174cb0cf264cbbdab36501ed862, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -3864,7 +3864,7 @@ MonoBehaviour:
   m_speakerName: Moneita Symbolophobia
   m_nameTag: {fileID: 908780540}
   m_dialogue: Huh? Huhh??
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 23d32e94eee8db146b3890d96686a03a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -4150,7 +4150,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 416886864}
   m_dialogue: "Bellisa! #197 is like... REALLY bad right? Am I going to... am I reallyy
     going to\u2014"
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 7d509174cb0cf264cbbdab36501ed862, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: aae89df7129d79342a6fe82d1b6955a2, type: 3}
@@ -5425,7 +5425,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 1658271767}
   m_dialogue: "Aww, do not give me that look. I \u2014 Bellisa Bibliophobia \u2014
     will do my best to help you."
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 2e9a426879bc01244bd164327603507a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -5630,7 +5630,7 @@ MonoBehaviour:
   m_speakerName: Bellisa Bibliophobia
   m_nameTag: {fileID: 2111564074}
   m_dialogue: Oh look. One person scored lower than you. How peculiar.
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 7d509174cb0cf264cbbdab36501ed862, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: aae89df7129d79342a6fe82d1b6955a2, type: 3}
@@ -6693,7 +6693,7 @@ MonoBehaviour:
   m_speakerName: Moneita Symbolophobia
   m_nameTag: {fileID: 1042550418}
   m_dialogue: .......................................
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 2e9a426879bc01244bd164327603507a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -6960,7 +6960,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 350792096}
   m_dialogue: Being able to wield your ability effectively is key to improving your
     scores.
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 1b13cd5234b717f439cd86a3a5f7168a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 6b445d97cf9baf449beb01fa64371505, type: 3}
@@ -7067,7 +7067,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 1009289413}
   m_dialogue: Well for starters... maybe you can try improving your Phobia Ability.
     Each one of us phobias have our own unique Phobia Ability.
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 1b13cd5234b717f439cd86a3a5f7168a, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 5d6fb4929fdad8643bfdae63f856a381, type: 3}
@@ -7174,7 +7174,7 @@ MonoBehaviour:
   m_nameTag: {fileID: 2132021615}
   m_dialogue: Oh! Our class rankings are posted on the wall. Let's see here... Class
     rank... class rank...
-  m_delay: 0.05
+  m_delay: 0.03
   m_pause: 1
   m_characterSpriteLeft: {fileID: 21300000, guid: 8350bd28e176e954992526842ba7d617, type: 3}
   m_characterSpriteRight: {fileID: 21300000, guid: 5d6fb4929fdad8643bfdae63f856a381, type: 3}
