@@ -59,6 +59,7 @@ public abstract class BossController : MonoBehaviour
     {
         PhaseChangeBehavior();
         OnBossDead?.Invoke(StageState.DialogueActive);
+        GameManager.Instance.SetCurrentState(GameState.BookDefeated);
         Debug.Log("Boss is dead");
     }
 

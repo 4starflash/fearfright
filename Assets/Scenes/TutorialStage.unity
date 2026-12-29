@@ -11708,6 +11708,7 @@ GameObject:
   - component: {fileID: 2079536775}
   - component: {fileID: 2079536777}
   - component: {fileID: 2079536778}
+  - component: {fileID: 2079536779}
   m_Layer: 0
   m_Name: Manager
   m_TagString: GameController
@@ -11776,6 +11777,19 @@ MonoBehaviour:
   m_schoolCam: {fileID: 0}
   m_dialogueController: {fileID: 0}
   m_resetPlayerPos: 0
+--- !u!114 &2079536779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2079536774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c9ceb7cffb113d42818b2f3a52f9c0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_gameStateData: {fileID: 11400000, guid: 3cfcaa2c927550f4db9c3505a3058b19, type: 2}
 --- !u!1 &2091959224
 GameObject:
   m_ObjectHideFlags: 0
