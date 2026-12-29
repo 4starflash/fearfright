@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: RespawnerData
   m_EditorClassIdentifier: 
   m_currentState: 0
-  m_currentPlayerPos: {x: 0, y: 0, z: 0}
+  m_currentPlayerPos: {x: 12.048126, y: -3.181892, z: 0}
+  m_preBossPlayerPos: {x: -8.443039, y: -3.181892, z: 0}

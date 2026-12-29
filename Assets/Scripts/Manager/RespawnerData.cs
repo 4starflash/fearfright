@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "RespawnerData", menuName = "Scriptable Objects/RespawnerData")]
 public class RespawnerData : ScriptableObject
 {
-    [ReadOnly][SerializeField] private RespawnerState m_currentState;
+    [SerializeField] private RespawnerState m_currentState;
     public RespawnerState currentState { get { return m_currentState; } set { m_currentState = value; } }
 
     [ReadOnly][SerializeField] private Vector3 m_currentPlayerPos;

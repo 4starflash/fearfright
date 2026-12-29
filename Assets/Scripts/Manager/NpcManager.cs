@@ -63,10 +63,10 @@ public class NpcManager : MonoBehaviour
     {
         if (m_postBookNpc.Length != 0)
         {
-            for (int i = 0; i < m_noBossNpc.Length; i++)
+            for (int i = 0; i < m_postBookNpc.Length; i++)
             {
                 Instantiate(m_postBookNpc[i], m_postBookSpawn[i].position, Quaternion.identity);
-            }
+            }   
         }
     }
 }

@@ -17,17 +17,6 @@ public class PlayerRespawner : MonoBehaviour
     [SerializeField] private SchoolCamera m_schoolCam;
     [SerializeField] private DialogueController m_dialogueController;
 
-    [Header("Testing Purposes")]
-    [SerializeField] private bool m_resetPlayerPos;
-
-    private void Awake()
-    {
-        if (m_resetPlayerPos)
-        {
-            SetCurrentState(RespawnerState.Entering);
-        }
-    }
-
     private void Start()
     {
         RespawnPlayer();
