@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: GameStateData
   m_EditorClassIdentifier: 
   m_currentState: 0
+  m_currentStatus: 0

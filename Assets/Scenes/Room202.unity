@@ -852,8 +852,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b3072cf4818da540bbcd394a90b967c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_dialogueBox:
-  - {fileID: 561684227}
+  m_dialogue:
+  - {fileID: 561684229}
 --- !u!1 &110511598
 GameObject:
   m_ObjectHideFlags: 0
@@ -2647,6 +2647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_dialogueType: 1
+  dialogueID: 0
   m_bossFightName: TutorialStage
 --- !u!114 &561684230
 MonoBehaviour:

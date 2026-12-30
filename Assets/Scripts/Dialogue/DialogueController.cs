@@ -8,6 +8,8 @@ public class DialogueController : MonoBehaviour
     enum DialogueType { School, PreBossFight, Battle, StageClear }
     [SerializeField] private DialogueType m_dialogueType;
 
+    public int dialogueID;
+
     [Header("Only use if PreBossFight")]
     [SerializeField] private string m_bossFightName;
     private GameObject m_playerGameObject;

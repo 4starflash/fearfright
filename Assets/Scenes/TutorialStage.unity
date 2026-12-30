@@ -797,6 +797,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_dialogueType: 2
+  dialogueID: 1
   m_bossFightName: 
 --- !u!114 &143519069
 MonoBehaviour:
@@ -3001,6 +3002,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerBattleObject: {fileID: 4994698362685293805, guid: 63d5e4cdaeb392c4c81f2fe457e79146, type: 3}
+  PlayerSchoolObject: {fileID: 0}
 --- !u!4 &600170656
 Transform:
   m_ObjectHideFlags: 0
@@ -4165,6 +4167,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_dialogueType: 2
+  dialogueID: 0
   m_bossFightName: 
 --- !u!114 &794431420
 MonoBehaviour:
@@ -8717,10 +8720,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b3072cf4818da540bbcd394a90b967c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_dialogueBox:
-  - {fileID: 794431417}
-  - {fileID: 143519067}
-  - {fileID: 1833468982}
+  m_dialogue:
+  - {fileID: 794431419}
+  - {fileID: 143519068}
+  - {fileID: 1833468984}
 --- !u!1 &1616199403
 GameObject:
   m_ObjectHideFlags: 0
@@ -10434,6 +10437,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_dialogueType: 3
+  dialogueID: 2
   m_bossFightName: 
 --- !u!114 &1833468985
 MonoBehaviour:
@@ -11776,7 +11780,6 @@ MonoBehaviour:
   m_locator: {fileID: 600170655}
   m_schoolCam: {fileID: 0}
   m_dialogueController: {fileID: 0}
-  m_resetPlayerPos: 0
 --- !u!114 &2079536779
 MonoBehaviour:
   m_ObjectHideFlags: 0

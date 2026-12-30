@@ -1,13 +1,21 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
+
 public class DialogueActivator : MonoBehaviour
 {
-    [SerializeField] private GameObject[] m_dialogueBox;
+    [SerializeField] private DialogueController[] m_dialogue;
 
     public void ActivateDialogue(int npcID)
     {
-        m_dialogueBox[npcID].SetActive(true);
+        foreach (DialogueController dialogue in m_dialogue)
+        {
+            if (dialogue.dialogueID == npcID)
+            {
+                dialogue.gameObject.SetActive(true);
+                break;
+            }
+        }
     }
+
 }
