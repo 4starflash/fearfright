@@ -11,9 +11,19 @@ public class CutsceneController : MonoBehaviour
         {
             StartCutscene();
         }
+
+        if (Input.GetKey(KeyCode.Z))
+        {
+            EndCutscene();
+        }
     }
     private void StartCutscene()
     {
         m_csObject.SetActive(true);
+    }
+
+    private void EndCutscene()
+    {
+        m_csObject.SetActive(false);
     }
 }
