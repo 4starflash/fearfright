@@ -75,3 +75,6 @@ TagManager:
   - name: Worldspace UI
     uniqueID: 4031762733
     locked: 0
+  - name: Cutscene
+    uniqueID: 2188432379
+    locked: 0
