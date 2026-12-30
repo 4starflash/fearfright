@@ -6,6 +6,7 @@ public class Locator : MonoBehaviour
     public DialogueActivator DialogueActivator { get; private set; }
     public SceneChanger SceneChanger { get; private set; }
     public PlayerRespawner PlayerRespawner { get; private set; }
+    public CutsceneController CutsceneController { get; private set; }
 
     private void Awake()
     {
@@ -25,5 +26,7 @@ public class Locator : MonoBehaviour
         GameObject PlayerRespawnerObject = GameObject.FindWithTag("GameController");
         PlayerRespawner = PlayerRespawnerObject.GetComponent<PlayerRespawner>();
 
+        GameObject CutsceneControllerObject = GameObject.FindWithTag("GameController");
+        CutsceneController = CutsceneControllerObject.GetComponent<CutsceneController>();
     }
 }

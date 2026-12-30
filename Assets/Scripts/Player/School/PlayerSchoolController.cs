@@ -5,6 +5,9 @@ public enum PlayerSchoolState { Idle, Moving, Talking }
 
 public class PlayerSchoolController : MonoBehaviour
 {
+    private enum PlayerSchoolStatus { Nothing, CanTalk, CanCutscene, CanEnter, CanExit }
+    private PlayerSchoolStatus m_currentStatus;
+
     [Header("Player Components")]
     [SerializeField] private PlayerSchoolData m_playerData;
     [SerializeField] private Rigidbody2D m_rb;
@@ -17,11 +20,8 @@ public class PlayerSchoolController : MonoBehaviour
 
     private Vector2 m_movementInput;
     private bool m_flipped;
-    private bool m_canTalk;
 
     private int m_speakingNpcID;
-    private bool m_touchingEnter;
-    private bool m_touchingExit;
 
     private void Awake()
     {
@@ -31,8 +31,7 @@ public class PlayerSchoolController : MonoBehaviour
     private void Start()
     {
         SetCurrentState(PlayerSchoolState.Idle);
-        m_touchingEnter = false;
-        m_touchingExit = false;
+        SetCurrentStatus(PlayerSchoolStatus.Nothing);
 
         int playerLayer = LayerMask.NameToLayer("Player");
         int npcLayer = LayerMask.NameToLayer("Npc");
@@ -79,30 +78,38 @@ public class PlayerSchoolController : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.Z))
             {
-                if (m_canTalk)
+                switch (m_currentStatus)
                 {
-                    SetCurrentState(PlayerSchoolState.Talking);
-                    Locator.Instance.DialogueActivator.ActivateDialogue(m_speakingNpcID);
-                    m_canTalk = false;
-                    m_toTalk.SetActive(false);
+                    case PlayerSchoolStatus.CanTalk:
+                        SetCurrentState(PlayerSchoolState.Talking);
+                        Locator.Instance.DialogueActivator.ActivateDialogue(m_speakingNpcID);
+                        SetCurrentStatus(PlayerSchoolStatus.Nothing);
+                        m_toTalk.SetActive(false);
+                        break;
+
+                    case PlayerSchoolStatus.CanCutscene:
+                        SetCurrentState(PlayerSchoolState.Talking);
+                        Locator.Instance.CutsceneController.StartCutscene();
+                        SetCurrentStatus(PlayerSchoolStatus.Nothing);
+                        m_toTalk.SetActive(false);
+                        break;
+
+                    case PlayerSchoolStatus.CanEnter:
+                        Locator.Instance.PlayerRespawner.StorePlayerPos(transform.position); //player will respawn at this point when they leave entered room
+                        Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.Entering);
+                        Locator.Instance.SceneChanger.LoadSceneByName(m_playerData.currentDoorScene);
+                        SetCurrentStatus(PlayerSchoolStatus.Nothing);
+                        m_toEnter.SetActive(false);
+                        break;
+
+                    case PlayerSchoolStatus.CanExit:
+                        Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.Exiting);
+                        Locator.Instance.SceneChanger.LoadSceneByName(m_playerData.currentDoorScene);
+                        SetCurrentStatus(PlayerSchoolStatus.Nothing);
+                        m_toExit.SetActive(false);
+                        break;
                 }
 
-                else if (m_touchingEnter)
-                {
-                    Locator.Instance.PlayerRespawner.StorePlayerPos(transform.position); //player will respawn at this point when they leave entered room
-                    Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.Entering);
-                    Locator.Instance.SceneChanger.LoadSceneByName(m_playerData.currentDoorScene);
-                    m_touchingEnter = false;
-                    m_toEnter.SetActive(false);
-                }
-
-                else if (m_touchingExit)
-                {
-                    Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.Exiting);
-                    Locator.Instance.SceneChanger.LoadSceneByName(m_playerData.currentDoorScene);
-                    m_touchingExit = false;
-                    m_toExit.SetActive(false);
-                }
             }
         }
     }
@@ -133,6 +140,11 @@ public class PlayerSchoolController : MonoBehaviour
         }
     }
 
+    private void SetCurrentStatus(PlayerSchoolStatus status)
+    {
+        m_currentStatus = status;
+    }
+
     private void FlipPlayer()
     {
         m_flipped = !m_flipped;
@@ -159,7 +171,7 @@ public class PlayerSchoolController : MonoBehaviour
     {
         if (collider.gameObject.CompareTag("Npc"))
         {
-            m_canTalk = true;
+            SetCurrentStatus(PlayerSchoolStatus.CanTalk);
             m_toTalk.SetActive(true);
 
             if (collider.TryGetComponent<NpcController>(out NpcController npcController))
@@ -168,15 +180,21 @@ public class PlayerSchoolController : MonoBehaviour
             }
         }
 
+        else if (collider.gameObject.CompareTag("CutsceneNpc"))
+        {
+            SetCurrentStatus(PlayerSchoolStatus.CanCutscene);
+            m_toTalk.SetActive(true);
+        }
+
         else if (collider.gameObject.CompareTag("EnterDoor"))
         {
-            m_touchingEnter = true;
+            SetCurrentStatus(PlayerSchoolStatus.CanEnter);
             m_toEnter.SetActive(true);
         }
 
         else if (collider.gameObject.CompareTag("ExitDoor"))
         {
-            m_touchingExit = true;
+            SetCurrentStatus(PlayerSchoolStatus.CanExit);
             m_toExit.SetActive(true);
         }
     }
@@ -185,19 +203,25 @@ public class PlayerSchoolController : MonoBehaviour
     {
         if (collider.gameObject.CompareTag("Npc"))
         {
-            m_canTalk = false;
+            SetCurrentStatus(PlayerSchoolStatus.Nothing);
+            m_toTalk.SetActive(false);
+        }
+
+        else if (collider.gameObject.CompareTag("CutsceneNpc"))
+        {
+            SetCurrentStatus(PlayerSchoolStatus.Nothing);
             m_toTalk.SetActive(false);
         }
 
         else if (collider.gameObject.CompareTag("EnterDoor"))
         {
-            m_touchingEnter = false;
+            SetCurrentStatus(PlayerSchoolStatus.Nothing);
             m_toEnter.SetActive(false);
         }
 
         else if (collider.gameObject.CompareTag("ExitDoor"))
         {
-            m_touchingExit = false;
+            SetCurrentStatus(PlayerSchoolStatus.Nothing);
             m_toExit.SetActive(false);
         }
     }

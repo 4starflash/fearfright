@@ -4,26 +4,30 @@ using UnityEngine;
 public class CutsceneController : MonoBehaviour
 {
     [SerializeField] private GameObject m_csObject;
+    private GameObject m_currentCs;
 
     private void Update()
     {
-        if (Input.GetKey(KeyCode.C))
+        if (Input.GetKey(KeyCode.Space))
         {
-            StartCutscene();
-        }
-
-        if (Input.GetKey(KeyCode.Z))
-        {
-            EndCutscene();
+            //EndCutscene();
         }
     }
-    private void StartCutscene()
+
+    public void StartCutscene()
     {
-        m_csObject.SetActive(true);
+        StartCoroutine(SpawnCutscene());
+    }
+
+    private IEnumerator SpawnCutscene()
+    {
+        m_currentCs = Instantiate(m_csObject, Vector3.zero, Quaternion.identity);
+        Debug.Log("in cutscene");
+        yield return null;
     }
 
     private void EndCutscene()
     {
-        m_csObject.SetActive(false);
+        m_currentCs.SetActive(false);
     }
 }
