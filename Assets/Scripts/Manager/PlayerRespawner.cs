@@ -4,8 +4,8 @@ public enum RespawnerState { Entering, Exiting, EndingBattle }
 
 public class PlayerRespawner : MonoBehaviour
 {
-    [SerializeField]private enum RespawnType { School, Battle }
-    private RespawnType m_respawnType;
+    [SerializeField] private enum RespawnType { School, Battle }
+    [SerializeField] private RespawnType m_respawnType;
 
     [Header("Player Prefab")]
     [SerializeField] private GameObject m_player;

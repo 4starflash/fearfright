@@ -1,8 +1,5 @@
 using System;
-using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.U2D;
 
 public enum AbilitySelection { None, Up, Right, Down, Left }
 public class PlayerAbilities : MonoBehaviour

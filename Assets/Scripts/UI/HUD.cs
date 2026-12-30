@@ -1,32 +1,37 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class HUD : MonoBehaviour
 {
-    [SerializeField] private Image HealthBar;
-    [SerializeField] private Image EnergyBar;
+    [SerializeField] private Image m_healthBar;
+    [SerializeField] private Image m_energyBar;
+    [SerializeField] private Image m_godEnergyBar;
 
     private void OnEnable()
     {
         PlayerBattleController.OnHealthChange += UpdateHealthBar;
         PlayerAbilities.OnEnergyChange += UpdateEnergyBar;
+        PlayerGodAbility.OnGodEnergyChange += UpdateGodEnergyBar;
     }
 
     private void OnDisable()
     {
         PlayerBattleController.OnHealthChange -= UpdateHealthBar;
         PlayerAbilities.OnEnergyChange -= UpdateEnergyBar;
+        PlayerGodAbility.OnGodEnergyChange -= UpdateGodEnergyBar;
     }
 
     private void UpdateHealthBar(float healthRatio)
     {
-        HealthBar.fillAmount = healthRatio;
+        m_healthBar.fillAmount = healthRatio;
     }
 
     private void UpdateEnergyBar(float energyRatio)
     {
-        EnergyBar.fillAmount = energyRatio;
+        m_energyBar.fillAmount = energyRatio;
+    }
+    private void UpdateGodEnergyBar(float godEnergyRatio)
+    {
+        m_godEnergyBar.fillAmount = godEnergyRatio;
     }
 }

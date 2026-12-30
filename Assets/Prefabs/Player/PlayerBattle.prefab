@@ -248,6 +248,7 @@ GameObject:
   - component: {fileID: 1175764634929716298}
   - component: {fileID: 3681839631914015593}
   - component: {fileID: 5604020400661364386}
+  - component: {fileID: 657547558900431022}
   - component: {fileID: 1744242647394934990}
   m_Layer: 0
   m_Name: PlayerBattle
@@ -433,6 +434,19 @@ MonoBehaviour:
   - {fileID: 2153524119896140378}
   - {fileID: 1317409966568060653}
   m_abilityPrefab: {fileID: 4911630623753581718, guid: 4def021f11d37524ca9c40afc78bf17c, type: 3}
+--- !u!114 &657547558900431022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4994698362685293805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdd150776145f7341a0256301d684c30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_playerData: {fileID: 11400000, guid: 42ceca6282e03684fac196ea453b976e, type: 2}
 --- !u!95 &1744242647394934990
 Animator:
   serializedVersion: 5
