@@ -4,6 +4,9 @@ public enum RespawnerState { Entering, Exiting, EndingBattle }
 
 public class PlayerRespawner : MonoBehaviour
 {
+    [SerializeField]private enum RespawnType { School, Battle }
+    private RespawnType m_respawnType;
+
     [Header("Player Prefab")]
     [SerializeField] private GameObject m_player;
 
@@ -49,7 +52,15 @@ public class PlayerRespawner : MonoBehaviour
     {
         if (m_locator != null)
         {
-            m_locator.SetPlayerReference(m_currentInstance);
+            if(m_respawnType == RespawnType.Battle)
+            {
+                m_locator.SetPlayerBattleRef(m_currentInstance);
+            }
+
+            else
+            {
+                m_locator.SetPlayerSchoolRef(m_currentInstance);
+            }
         }
 
         if (m_schoolCam != null)

@@ -2621,6 +2621,7 @@ GameObject:
   m_Component:
   - component: {fileID: 776269699}
   - component: {fileID: 776269698}
+  - component: {fileID: 776269700}
   m_Layer: 0
   m_Name: Locator
   m_TagString: Untagged
@@ -2655,6 +2656,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &776269700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776269697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eb7df4129618fa4fae37258b29bfe06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PlayerBattleObject: {fileID: 0}
+  PlayerSchoolObject: {fileID: 0}
 --- !u!1 &812599723
 GameObject:
   m_ObjectHideFlags: 0
@@ -5920,7 +5935,7 @@ MonoBehaviour:
   m_player: {fileID: 1085953626282772538, guid: 675dad18186bdc1478a099a4848aaf47, type: 3}
   m_respawnPoint: {fileID: 242901721}
   m_respawnerData: {fileID: 11400000, guid: f021f3d21541aa040a2c1c7b42f482c7, type: 2}
-  m_locator: {fileID: 0}
+  m_locator: {fileID: 776269700}
   m_schoolCam: {fileID: 0}
   m_dialogueController: {fileID: 561684229}
 --- !u!114 &1992061628

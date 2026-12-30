@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum PlayerSchoolState { Idle, Moving, Talking }
+public enum PlayerSchoolState { Idle, Moving, Talking, InCutscene }
 
 public class PlayerSchoolController : MonoBehaviour
 {
@@ -52,7 +52,16 @@ public class PlayerSchoolController : MonoBehaviour
 
     private void Update()
     {
-        if (m_playerData.currentState != PlayerSchoolState.Talking)
+        if(m_playerData.currentState == PlayerSchoolState.InCutscene)
+        {
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                Locator.Instance.CutsceneController.EndCutscene();
+                SetCurrentState(PlayerSchoolState.Idle);
+            }
+        }
+
+        if (m_playerData.currentState != PlayerSchoolState.Talking && m_playerData.currentState != PlayerSchoolState.InCutscene)
         {
             m_movementInput.x = Input.GetAxisRaw("Horizontal");
             m_movementInput = m_movementInput.normalized;
@@ -88,7 +97,7 @@ public class PlayerSchoolController : MonoBehaviour
                         break;
 
                     case PlayerSchoolStatus.CanCutscene:
-                        SetCurrentState(PlayerSchoolState.Talking);
+                        SetCurrentState(PlayerSchoolState.InCutscene);
                         Locator.Instance.CutsceneController.StartCutscene();
                         SetCurrentStatus(PlayerSchoolStatus.Nothing);
                         m_toTalk.SetActive(false);
@@ -122,7 +131,7 @@ public class PlayerSchoolController : MonoBehaviour
         }
     }
 
-    private void SetCurrentState(PlayerSchoolState state)
+    public void SetCurrentState(PlayerSchoolState state)
     {
         m_playerData.currentState = state;
 
@@ -135,6 +144,9 @@ public class PlayerSchoolController : MonoBehaviour
                 m_anim.SetBool("move", true);
                 break;
             case PlayerSchoolState.Talking:
+                m_anim.SetBool("move", false);
+                break;
+            case PlayerSchoolState.InCutscene:
                 m_anim.SetBool("move", false);
                 break;
         }
