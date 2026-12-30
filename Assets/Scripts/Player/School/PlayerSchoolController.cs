@@ -56,7 +56,6 @@ public class PlayerSchoolController : MonoBehaviour
         if (m_playerData.currentState != PlayerSchoolState.Talking)
         {
             m_movementInput.x = Input.GetAxisRaw("Horizontal");
-            m_movementInput.y = Input.GetAxisRaw("Vertical");
             m_movementInput = m_movementInput.normalized;
 
             if (m_rb.velocity != Vector2.zero)
