@@ -6,12 +6,17 @@ using UnityEngine.UI;
 public class DialogueShow : DialogueTemplate
 {
     private Text m_textHolder;
+    private enum SpeakerSide { Left, Right };
+    [SerializeField] private SpeakerSide m_speakerSide;
 
     [Header("Text Options")]
     [SerializeField] private string m_speakerName;
-    [SerializeField] private Text m_nameTag;
+    [SerializeField] private Text m_nameTagLeft;
+    [SerializeField] private Text m_nameTagRight;
+    [SerializeField] private GameObject m_nameTagBoxLeft;
+    [SerializeField] private GameObject m_nameTagBoxRight;
     [SerializeField] private string m_dialogue;
-    
+
     [Header("Delay")]
     [SerializeField] private float m_delay;
     [SerializeField] private float m_pause;
@@ -23,7 +28,6 @@ public class DialogueShow : DialogueTemplate
     [SerializeField] private Image m_imageHolderRight;
 
     [SerializeField] private float m_brightness = 0.5f;
-    [SerializeField] private bool m_leftSideSpeaker;
 
 
     private void Awake()
@@ -36,21 +40,40 @@ public class DialogueShow : DialogueTemplate
         m_imageHolderRight.sprite = m_characterSpriteRight;
         m_imageHolderRight.preserveAspect = true;
 
-        if(m_leftSideSpeaker == true)
+        switch (m_speakerSide)
         {
-            m_imageHolderRight.color = new Color(m_brightness, m_brightness, m_brightness, m_imageHolderRight.color.a);
-        }
-        else
-        {
-            m_imageHolderLeft.color = new Color(m_brightness, m_brightness, m_brightness, m_imageHolderLeft.color.a);
+            case SpeakerSide.Left:
+                m_imageHolderLeft.color = new Color(1f, 1f, 1f, m_imageHolderRight.color.a);
+                m_imageHolderRight.color = new Color(m_brightness, m_brightness, m_brightness, m_imageHolderRight.color.a);
+                break;
+            case SpeakerSide.Right:
+                m_imageHolderLeft.color = new Color(m_brightness, m_brightness, m_brightness, m_imageHolderLeft.color.a);
+                m_imageHolderRight.color = new Color(1f, 1f, 1f, m_imageHolderRight.color.a);
+                break;
         }
     }
 
     private void OnEnable()
     {
-        m_nameTag.text = m_speakerName;
+        switch (m_speakerSide)
+        {
+            case SpeakerSide.Left:
+                m_nameTagLeft.text = m_speakerName;
+                m_nameTagRight.text = "";
+                m_nameTagBoxRight.SetActive(false);
+                m_nameTagBoxLeft.SetActive(true);
+                break;
+            case SpeakerSide.Right:
+                m_nameTagLeft.text = "";
+                m_nameTagRight.text = m_speakerName;
+                m_nameTagBoxRight.SetActive(true);
+                m_nameTagBoxLeft.SetActive(false);
+                break;
+        }
+        
         StartCoroutine(TypeText(m_dialogue, m_textHolder, m_delay, m_pause));
     }
+
 
     protected override void OnDisable()
     {

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class DialogueController : MonoBehaviour
 {
-    enum DialogueType { School, PreBossFight, Battle, StageClear }
+    enum DialogueType { School, PreBossFight, Battle, StageClear, PreCutscene }
     [SerializeField] private DialogueType m_dialogueType;
 
     public int dialogueID;
@@ -12,6 +12,9 @@ public class DialogueController : MonoBehaviour
     [Header("Only use if PreBossFight")]
     [SerializeField] private string m_bossFightName;
     private GameObject m_playerGameObject;
+
+    [Header("Only use if PreCutscene")]
+    [SerializeField] private GameObject m_cutscenePrefab;
 
     public static Action<PlayerSchoolState> OnEndDialogue;
     public static Action<StageState> OnEndBattleDialogue;
@@ -56,30 +59,34 @@ public class DialogueController : MonoBehaviour
     private void EndDialogue()
     {
         gameObject.SetActive(false);
+        Locator.Instance.DialogueActivator.DeactivateDialogue();
 
-        if(m_dialogueType == DialogueType.School)
+        switch (m_dialogueType)
         {
-            OnEndDialogue?.Invoke(PlayerSchoolState.Idle);
-        }
+            case DialogueType.School:
+                OnEndDialogue?.Invoke(PlayerSchoolState.Idle);
+                break;
 
-        else if(m_dialogueType == DialogueType.PreBossFight)
-        {
-            Locator.Instance.PlayerRespawner.StorePlayerPosBeforeBoss(m_playerGameObject.transform.position); //player will respawn at this point when they return from battle scene
-            Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.Entering);
-            Locator.Instance.SceneChanger.RecordCurrentSceneName();
-            Locator.Instance.SceneChanger.LoadSceneByName(m_bossFightName);
-        }
+            case DialogueType.PreBossFight:
+                Locator.Instance.PlayerRespawner.StorePlayerPosBeforeBoss(m_playerGameObject.transform.position); //player will respawn at this point when they return from battle scene
+                Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.Entering);
+                Locator.Instance.SceneChanger.RecordCurrentSceneName();
+                Locator.Instance.SceneChanger.LoadSceneByName(m_bossFightName);
+                break;
 
-        else if (m_dialogueType == DialogueType.Battle)
-        {
-            OnEndBattleDialogue?.Invoke(StageState.CombatActive);
-        }
+            case DialogueType.Battle:
+                OnEndBattleDialogue?.Invoke(StageState.CombatActive);
+                break;
 
-        else if (m_dialogueType == DialogueType.StageClear)
-        {
-            Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.EndingBattle);
-            string sceneToReturnTo = Locator.Instance.SceneChanger.m_sceneData.lastSceneName;
-            Locator.Instance.SceneChanger.LoadSceneByName(sceneToReturnTo);
+            case DialogueType.StageClear:
+                Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.EndingBattle);
+                string sceneToReturnTo = Locator.Instance.SceneChanger.m_sceneData.lastSceneName;
+                Locator.Instance.SceneChanger.LoadSceneByName(sceneToReturnTo);
+                break;
+
+            case DialogueType.PreCutscene:
+                Locator.Instance.CutsceneController.StartCutsceneWithPrefab(m_cutscenePrefab);
+                break;
         }
     }
 
