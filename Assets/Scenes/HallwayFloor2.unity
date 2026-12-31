@@ -1205,6 +1205,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_currentState: 0
   m_doorSceneName: Room201
+  m_whenToOpen: 
 --- !u!212 &586410096
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2944,6 +2945,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_currentState: 0
   m_doorSceneName: Room202
+  m_whenToOpen: 000000000100000002000000030000000400000005000000
 --- !u!212 &1894600386
 SpriteRenderer:
   m_ObjectHideFlags: 0

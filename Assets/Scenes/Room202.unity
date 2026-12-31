@@ -472,8 +472,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Moneita Symbolophobia
-  m_nameTag: {fileID: 560146541}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: CLASS RANKING #197????
   m_delay: 0.03
   m_pause: 1
@@ -482,7 +486,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1075093762}
   m_imageHolderRight: {fileID: 1590978494}
   m_brightness: 0.5
-  m_leftSideSpeaker: 1
 --- !u!114 &57691970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -854,6 +857,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_dialogue:
   - {fileID: 561684229}
+  m_leftSideNameTag: {fileID: 0}
+  m_rightSideNameTag: {fileID: 0}
+  m_leftSideIcon: {fileID: 0}
+  m_rightSideIcon: {fileID: 0}
 --- !u!1 &110511598
 GameObject:
   m_ObjectHideFlags: 0
@@ -907,8 +914,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Moneita Symbolophobia
-  m_nameTag: {fileID: 1256901090}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: Bell! You're the best! Please tell me how to raise my ranking!
   m_delay: 0.03
   m_pause: 1
@@ -917,7 +928,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1444347599}
   m_imageHolderRight: {fileID: 1238772442}
   m_brightness: 0.5
-  m_leftSideSpeaker: 1
 --- !u!114 &110511601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1013,8 +1023,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Bellisa Bibliophobia
-  m_nameTag: {fileID: 1313722243}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: ...Get kicked out of the academy for your disappointingly poor performance?
     Yes. But that is only if you continue to score this absurdely low until the end
     of the year.
@@ -1025,7 +1039,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 570768869}
   m_imageHolderRight: {fileID: 1849425558}
   m_brightness: 0.5
-  m_leftSideSpeaker: 0
 --- !u!114 &162954226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1121,8 +1134,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Moneita Symbolophobia
-  m_nameTag: {fileID: 281934209}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: My Phobia Ability....... I actually don't have a good grasp of it yet...
   m_delay: 0.03
   m_pause: 1
@@ -1131,7 +1148,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 485134032}
   m_imageHolderRight: {fileID: 1014727916}
   m_brightness: 0.5
-  m_leftSideSpeaker: 1
 --- !u!114 &187511085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2649,6 +2665,7 @@ MonoBehaviour:
   m_dialogueType: 1
   dialogueID: 0
   m_bossFightName: TutorialStage
+  m_cutscenePrefab: {fileID: 0}
 --- !u!114 &561684230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3101,8 +3118,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Bellisa Bibliophobia
-  m_nameTag: {fileID: 60015976}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: Hmmm. Perhaps you can learn a thing or two from me, assuming you can
     keep up.
   m_delay: 0.03
@@ -3112,7 +3133,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 556905837}
   m_imageHolderRight: {fileID: 715259811}
   m_brightness: 0.5
-  m_leftSideSpeaker: 0
 --- !u!114 &680592410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4196,8 +4216,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Moneita Symbolophobia
-  m_nameTag: {fileID: 908780540}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: Huh? Huhh??
   m_delay: 0.03
   m_pause: 1
@@ -4206,7 +4230,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1770951610}
   m_imageHolderRight: {fileID: 507319257}
   m_brightness: 0.5
-  m_leftSideSpeaker: 1
 --- !u!114 &998705040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4481,8 +4504,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Moneita Symbolophobia
-  m_nameTag: {fileID: 416886864}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: "Bellisa! #197 is like... REALLY bad right? Am I going to... am I reallyy
     going to\u2014"
   m_delay: 0.03
@@ -4492,7 +4519,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 694914052}
   m_imageHolderRight: {fileID: 330884253}
   m_brightness: 0.5
-  m_leftSideSpeaker: 1
 --- !u!114 &1019064010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5847,8 +5873,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Bellisa Bibliophobia
-  m_nameTag: {fileID: 1658271767}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: "Aww, do not give me that look. I \u2014 Bellisa Bibliophobia \u2014
     will do my best to help you."
   m_delay: 0.03
@@ -5858,7 +5888,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 928761519}
   m_imageHolderRight: {fileID: 55986720}
   m_brightness: 0.5
-  m_leftSideSpeaker: 0
 --- !u!114 &1415526102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6053,8 +6082,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Bellisa Bibliophobia
-  m_nameTag: {fileID: 2111564074}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: Oh look. One person scored lower than you. How peculiar.
   m_delay: 0.03
   m_pause: 1
@@ -6063,7 +6096,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1489228603}
   m_imageHolderRight: {fileID: 1159259259}
   m_brightness: 0.5
-  m_leftSideSpeaker: 0
 --- !u!114 &1450417676
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7047,8 +7079,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Moneita Symbolophobia
-  m_nameTag: {fileID: 1042550418}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: .......................................
   m_delay: 0.03
   m_pause: 1
@@ -7057,7 +7093,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2061995210}
   m_imageHolderRight: {fileID: 1461965153}
   m_brightness: 0.5
-  m_leftSideSpeaker: 1
 --- !u!114 &1756896520
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7291,8 +7326,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Bellisa Bibliophobia
-  m_nameTag: {fileID: 350792096}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: Being able to wield your ability effectively is key to improving your
     scores.
   m_delay: 0.03
@@ -7302,7 +7341,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1048190951}
   m_imageHolderRight: {fileID: 1547489579}
   m_brightness: 0.5
-  m_leftSideSpeaker: 0
 --- !u!114 &1799539384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7398,8 +7436,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Bellisa Bibliophobia
-  m_nameTag: {fileID: 1009289413}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: Well for starters... maybe you can try improving your Phobia Ability.
     Each one of us phobias have our own unique Phobia Ability.
   m_delay: 0.03
@@ -7409,7 +7451,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 920038722}
   m_imageHolderRight: {fileID: 1126383902}
   m_brightness: 0.5
-  m_leftSideSpeaker: 0
 --- !u!114 &1804503606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7505,8 +7546,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e0bbfdc857c3b44b18ed73bb2b08dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_speakerSide: 0
   m_speakerName: Moneita Symbolophobia
-  m_nameTag: {fileID: 2132021615}
+  m_nameTagLeft: {fileID: 0}
+  m_nameTagRight: {fileID: 0}
+  m_nameTagBoxLeft: {fileID: 0}
+  m_nameTagBoxRight: {fileID: 0}
   m_dialogue: Oh! Our class rankings are posted on the wall. Let's see here... Class
     rank... class rank...
   m_delay: 0.03
@@ -7516,7 +7561,6 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1544113881}
   m_imageHolderRight: {fileID: 28624636}
   m_brightness: 0.5
-  m_leftSideSpeaker: 1
 --- !u!114 &1842315057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7791,6 +7835,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_currentState: 0
   m_doorSceneName: HallwayFloor2
+  m_whenToOpen: 000000000100000002000000030000000400000005000000
 --- !u!61 &1862857741
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8108,6 +8153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0c05ef30bea65948bd2d6a34ffa3adf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_respawnType: 0
   m_player: {fileID: 1085953626282772538, guid: 675dad18186bdc1478a099a4848aaf47, type: 3}
   m_respawnPoint: {fileID: 242901721}
   m_respawnerData: {fileID: 11400000, guid: f021f3d21541aa040a2c1c7b42f482c7, type: 2}
