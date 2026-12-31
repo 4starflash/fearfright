@@ -34,23 +34,6 @@ public class DialogueShow : DialogueTemplate
     {
         m_textHolder = GetComponent<Text>();
         m_textHolder.text = "";
-
-        m_imageHolderLeft.sprite = m_characterSpriteLeft;
-        m_imageHolderLeft.preserveAspect = true;
-        m_imageHolderRight.sprite = m_characterSpriteRight;
-        m_imageHolderRight.preserveAspect = true;
-
-        switch (m_speakerSide)
-        {
-            case SpeakerSide.Left:
-                m_imageHolderLeft.color = new Color(1f, 1f, 1f, m_imageHolderRight.color.a);
-                m_imageHolderRight.color = new Color(m_brightness, m_brightness, m_brightness, m_imageHolderRight.color.a);
-                break;
-            case SpeakerSide.Right:
-                m_imageHolderLeft.color = new Color(m_brightness, m_brightness, m_brightness, m_imageHolderLeft.color.a);
-                m_imageHolderRight.color = new Color(1f, 1f, 1f, m_imageHolderRight.color.a);
-                break;
-        }
     }
 
     private void OnEnable()
@@ -62,12 +45,20 @@ public class DialogueShow : DialogueTemplate
                 m_nameTagRight.text = "";
                 m_nameTagBoxRight.SetActive(false);
                 m_nameTagBoxLeft.SetActive(true);
+                m_imageHolderLeft.color = new Color(1f, 1f, 1f, m_imageHolderRight.color.a);
+                m_imageHolderRight.color = new Color(m_brightness, m_brightness, m_brightness, m_imageHolderRight.color.a);
+                m_imageHolderLeft.sprite = m_characterSpriteLeft;
+                m_imageHolderLeft.preserveAspect = true;
                 break;
             case SpeakerSide.Right:
                 m_nameTagLeft.text = "";
                 m_nameTagRight.text = m_speakerName;
                 m_nameTagBoxRight.SetActive(true);
                 m_nameTagBoxLeft.SetActive(false);
+                m_imageHolderLeft.color = new Color(m_brightness, m_brightness, m_brightness, m_imageHolderLeft.color.a);
+                m_imageHolderRight.color = new Color(1f, 1f, 1f, m_imageHolderRight.color.a);
+                m_imageHolderRight.sprite = m_characterSpriteRight;
+                m_imageHolderRight.preserveAspect = true;
                 break;
         }
         
