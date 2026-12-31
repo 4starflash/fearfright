@@ -492,6 +492,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &142511629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -805,6 +808,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &242733210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1043,6 +1049,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &344359193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1314,6 +1323,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &394408680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1425,6 +1437,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &426757964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1531,6 +1546,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &428180950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2587,6 +2605,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &741360459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2838,9 +2859,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e42d05d78d9544e8db30330ba30e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_dialogueType: 4
+  m_dialogueType: 5
   dialogueID: 0
-  m_bossFightName: 
+  m_newSceneName: 
   m_cutscenePrefab: {fileID: 1937986548881054942, guid: 7ab3df852b42e714d926456e389d32b4, type: 3}
 --- !u!114 &786106273
 MonoBehaviour:
@@ -2945,6 +2966,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &791093950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3051,6 +3075,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &821207044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3257,6 +3284,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &854904729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3610,6 +3640,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_currentState: 0
   m_doorSceneName: HallwayFloor2
+  m_whenToOpen: 
 --- !u!212 &929942453
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -3899,6 +3930,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &984831148
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3974,7 +4008,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_dialogueType: 0
   dialogueID: 1
-  m_bossFightName: 
+  m_newSceneName: 
   m_cutscenePrefab: {fileID: 0}
 --- !u!114 &987075543
 MonoBehaviour:
@@ -4369,6 +4403,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1287170233
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4941,6 +4978,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1490295614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5592,6 +5632,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1851309746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5841,6 +5884,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1964841053
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6051,6 +6097,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 673623924}
   m_imageHolderRight: {fileID: 1339307080}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &2074030146
 MonoBehaviour:
   m_ObjectHideFlags: 0

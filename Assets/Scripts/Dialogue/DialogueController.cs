@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class DialogueController : MonoBehaviour
 {
-    enum DialogueType { School, PreBossFight, Battle, StageClear, PreCutscene }
+    enum DialogueType { School, SwitchSchoolScene, PreBossFight, Battle, StageClear, PreCutscene }
     [SerializeField] private DialogueType m_dialogueType;
 
     public int dialogueID;
 
-    [Header("Only use if PreBossFight")]
-    [SerializeField] private string m_bossFightName;
+    [Header("Only use if SwitchSchoolScene or PreBossFight")]
+    [SerializeField] private string m_newSceneName;
     private GameObject m_playerGameObject;
 
     [Header("Only use if PreCutscene")]
@@ -67,11 +67,16 @@ public class DialogueController : MonoBehaviour
                 OnEndDialogue?.Invoke(PlayerSchoolState.Idle);
                 break;
 
+            case DialogueType.SwitchSchoolScene:
+                Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.Entering);
+                Locator.Instance.SceneChanger.LoadSceneByName(m_newSceneName);
+                break;
+
             case DialogueType.PreBossFight:
                 Locator.Instance.PlayerRespawner.StorePlayerPosBeforeBoss(m_playerGameObject.transform.position); //player will respawn at this point when they return from battle scene
                 Locator.Instance.PlayerRespawner.SetCurrentState(RespawnerState.Entering);
                 Locator.Instance.SceneChanger.RecordCurrentSceneName();
-                Locator.Instance.SceneChanger.LoadSceneByName(m_bossFightName);
+                Locator.Instance.SceneChanger.LoadSceneByName(m_newSceneName);
                 break;
 
             case DialogueType.Battle:

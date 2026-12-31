@@ -186,6 +186,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2091022975}
   m_imageHolderRight: {fileID: 1512145582}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1069838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -529,6 +532,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2091022975}
   m_imageHolderRight: {fileID: 1512145582}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &413136664
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -636,6 +642,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2091022975}
   m_imageHolderRight: {fileID: 1512145582}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &439625313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -877,9 +886,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e42d05d78d9544e8db30330ba30e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_dialogueType: 0
+  m_dialogueType: 1
   dialogueID: 0
-  m_bossFightName: 
+  m_newSceneName: HallwayFloor2
   m_cutscenePrefab: {fileID: 0}
 --- !u!114 &561684230
 MonoBehaviour:
@@ -1315,6 +1324,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2091022975}
   m_imageHolderRight: {fileID: 1512145582}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &817457472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1421,6 +1433,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2091022975}
   m_imageHolderRight: {fileID: 1512145582}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &872216859
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1641,6 +1656,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2091022975}
   m_imageHolderRight: {fileID: 1512145582}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1190019897
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1748,6 +1766,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2091022975}
   m_imageHolderRight: {fileID: 1512145582}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1353647953
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1954,6 +1975,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2091022975}
   m_imageHolderRight: {fileID: 1512145582}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1546393589
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2271,6 +2295,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2091022975}
   m_imageHolderRight: {fileID: 1512145582}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1798233620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2377,6 +2404,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2091022975}
   m_imageHolderRight: {fileID: 1512145582}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1805270124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2483,6 +2513,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2091022975}
   m_imageHolderRight: {fileID: 1512145582}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1842315057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2543,7 +2576,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1862857738
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2605,7 +2638,7 @@ Transform:
   m_GameObject: {fileID: 1862857736}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.602151, y: -3.763441, z: 0}
+  m_LocalPosition: {x: 8.34, y: -3.79, z: 0}
   m_LocalScale: {x: 2.1533163, y: 1.2998925, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2625,6 +2658,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_currentState: 0
   m_doorSceneName: HallwayFloor2
+  m_whenToOpen: 05000000
 --- !u!61 &1862857741
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2734,6 +2768,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 2091022975}
   m_imageHolderRight: {fileID: 1512145582}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1915819468
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -316,6 +316,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &18854533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -369,6 +372,7 @@ GameObject:
   - component: {fileID: 23735063}
   - component: {fileID: 23735065}
   - component: {fileID: 23735064}
+  - component: {fileID: 23735066}
   m_Layer: 5
   m_Name: PlayerManaMax
   m_TagString: Untagged
@@ -433,6 +437,29 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 23735062}
   m_CullTransparentMesh: 1
+--- !u!223 &23735066
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23735062}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: -4
+  m_TargetDisplay: 0
 --- !u!1 &52068597
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,9 +526,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e42d05d78d9544e8db30330ba30e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_dialogueType: 2
+  m_dialogueType: 3
   dialogueID: 1
-  m_bossFightName: 
+  m_newSceneName: 
   m_cutscenePrefab: {fileID: 0}
 --- !u!114 &143519069
 MonoBehaviour:
@@ -630,6 +657,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &145750541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -862,6 +892,7 @@ GameObject:
   - component: {fileID: 256260724}
   - component: {fileID: 256260726}
   - component: {fileID: 256260725}
+  - component: {fileID: 256260727}
   m_Layer: 5
   m_Name: PlayerHealthMax
   m_TagString: Untagged
@@ -926,6 +957,29 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 256260723}
   m_CullTransparentMesh: 1
+--- !u!223 &256260727
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256260723}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: -4
+  m_TargetDisplay: 0
 --- !u!1 &356537923
 GameObject:
   m_ObjectHideFlags: 0
@@ -1122,6 +1176,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &473576181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1392,6 +1449,7 @@ GameObject:
   - component: {fileID: 527879584}
   - component: {fileID: 527879586}
   - component: {fileID: 527879585}
+  - component: {fileID: 527879587}
   m_Layer: 5
   m_Name: GodEnergyMax
   m_TagString: Untagged
@@ -1456,6 +1514,29 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 527879583}
   m_CullTransparentMesh: 1
+--- !u!223 &527879587
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527879583}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: -4
+  m_TargetDisplay: 0
 --- !u!1 &568139262
 GameObject:
   m_ObjectHideFlags: 0
@@ -1520,6 +1601,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &568139265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1686,6 +1770,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &613701449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1943,6 +2030,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &656427697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2260,6 +2350,7 @@ GameObject:
   - component: {fileID: 768985211}
   - component: {fileID: 768985213}
   - component: {fileID: 768985212}
+  - component: {fileID: 768985214}
   m_Layer: 5
   m_Name: PlayerManaCurrent
   m_TagString: Untagged
@@ -2324,6 +2415,29 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 768985210}
   m_CullTransparentMesh: 1
+--- !u!223 &768985214
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768985210}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: -3
+  m_TargetDisplay: 0
 --- !u!1 &783824058
 GameObject:
   m_ObjectHideFlags: 0
@@ -2417,9 +2531,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e42d05d78d9544e8db30330ba30e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_dialogueType: 2
+  m_dialogueType: 3
   dialogueID: 0
-  m_bossFightName: 
+  m_newSceneName: 
   m_cutscenePrefab: {fileID: 0}
 --- !u!114 &794431420
 MonoBehaviour:
@@ -2524,6 +2638,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &832861896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2631,6 +2748,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &874588633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2791,6 +2911,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &984211915
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2897,6 +3020,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &997576101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3210,6 +3336,7 @@ GameObject:
   - component: {fileID: 1064116908}
   - component: {fileID: 1064116910}
   - component: {fileID: 1064116909}
+  - component: {fileID: 1064116911}
   m_Layer: 5
   m_Name: PlayerHealthCurrent
   m_TagString: Untagged
@@ -3274,6 +3401,29 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1064116907}
   m_CullTransparentMesh: 1
+--- !u!223 &1064116911
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064116907}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: -3
+  m_TargetDisplay: 0
 --- !u!1 &1092850710
 GameObject:
   m_ObjectHideFlags: 0
@@ -3338,6 +3488,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1092850713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3445,6 +3598,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1142915958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3817,6 +3973,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1286041340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3870,6 +4029,7 @@ GameObject:
   - component: {fileID: 1308167855}
   - component: {fileID: 1308167857}
   - component: {fileID: 1308167856}
+  - component: {fileID: 1308167858}
   m_Layer: 5
   m_Name: GodEnergyCurrent
   m_TagString: Untagged
@@ -3934,6 +4094,29 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1308167854}
   m_CullTransparentMesh: 1
+--- !u!223 &1308167858
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308167854}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: -3
+  m_TargetDisplay: 0
 --- !u!1 &1536144175
 GameObject:
   m_ObjectHideFlags: 0
@@ -4227,6 +4410,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1646204318
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4526,6 +4712,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1726511828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4763,6 +4952,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1806667122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4862,9 +5054,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8e42d05d78d9544e8db30330ba30e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_dialogueType: 3
+  m_dialogueType: 4
   dialogueID: 2
-  m_bossFightName: 
+  m_newSceneName: 
   m_cutscenePrefab: {fileID: 0}
 --- !u!114 &1833468985
 MonoBehaviour:
@@ -5007,6 +5199,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1994576419
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5114,6 +5309,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &1995409106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5220,6 +5418,9 @@ MonoBehaviour:
   m_imageHolderLeft: {fileID: 1536144177}
   m_imageHolderRight: {fileID: 250156282}
   m_brightness: 0.5
+  m_shakeCamera: 0
+  m_shakeMagnitude: 1
+  m_shakeDuration: 0.5
 --- !u!114 &2032351829
 MonoBehaviour:
   m_ObjectHideFlags: 0
