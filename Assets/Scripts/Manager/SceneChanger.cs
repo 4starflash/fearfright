@@ -1,18 +1,54 @@
-using UnityEngine.SceneManagement;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class SceneChanger : MonoBehaviour
 {
     public SceneData m_sceneData;
+    [SerializeField] private GameObject m_loadingScreen;
+    [SerializeField] private Image m_progressBar;
+    [SerializeField] private GameObject m_promptText;
 
     public void LoadSceneByName(string sceneName)
     {
-        SceneManager.LoadScene(sceneName);
+        StartCoroutine(LoadSceneRoutine(sceneName));
     }
+
     // stores the last visited scene before entering battle scene
     public void RecordCurrentSceneName()
     {
         m_sceneData.lastSceneName = SceneManager.GetActiveScene().name;
     }
-    
+
+    private IEnumerator LoadSceneRoutine(string sceneName)
+    {
+        m_loadingScreen.SetActive(true);
+        m_promptText.SetActive(false);
+
+        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+
+        operation.allowSceneActivation = false;
+
+        while (!operation.isDone)
+        {
+            float progress = Mathf.Clamp01(operation.progress / 0.9f);
+            m_progressBar.fillAmount = progress;
+
+            if (operation.progress >= 0.9f)
+            {
+                // Show the "Press any key to continue" text
+                m_promptText.SetActive(true);
+
+                // Wait for any key or mouse click before switching to next scene
+                if (Input.anyKeyDown)
+                {
+                    operation.allowSceneActivation = true;
+                }
+            }
+
+            yield return null;
+        }
+    }
+
 }
