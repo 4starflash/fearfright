@@ -29,6 +29,11 @@ public class DialogueShow : DialogueTemplate
 
     [SerializeField] private float m_brightness = 0.5f;
 
+    [Header("Camera Setting")]
+    [SerializeField] private bool m_shakeCamera;
+    [SerializeField] private float m_shakeMagnitude = 1f;
+    [SerializeField] private float m_shakeDuration = 0.5f;
+
 
     private void Awake()
     {
@@ -62,7 +67,12 @@ public class DialogueShow : DialogueTemplate
                 m_imageHolderRight.color = new Color(1f, 1f, 1f, m_imageHolderRight.color.a);
                 break;
         }
-        
+
+        if (m_shakeCamera)
+        {
+            CameraShaker.Instance.StartShake(m_shakeDuration, m_shakeMagnitude);
+        }
+
         StartCoroutine(TypeText(m_dialogue, m_textHolder, m_delay, m_pause));
     }
 
