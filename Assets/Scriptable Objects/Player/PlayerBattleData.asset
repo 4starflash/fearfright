@@ -16,8 +16,8 @@ MonoBehaviour:
   m_maxHealth: 100
   m_currentHealth: 100
   m_maxEnergy: 100
-  m_currentEnergy: 100
+  m_currentEnergy: 50
   m_maxGodEnergy: 60
-  m_currentGodEnergy: 60
+  m_currentGodEnergy: 22
   m_playerSpeed: 5
   m_currentState: 0

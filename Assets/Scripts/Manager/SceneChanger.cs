@@ -15,6 +15,12 @@ public class SceneChanger : MonoBehaviour
         StartCoroutine(LoadSceneRoutine(sceneName));
     }
 
+    public void LoadCurrentScene()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
+    }
+
     // stores the last visited scene before entering battle scene
     public void RecordCurrentSceneName()
     {

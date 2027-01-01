@@ -22,6 +22,11 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    private void Start()
+    {
+        SetCurrentStatus(GameStatus.Playing);
+    }
+
     public void SetCurrentState(GameState state)
     {
         m_gameStateData.currentState = state;

@@ -28,6 +28,7 @@ public class PlayerBattleController : MonoBehaviour
     private bool m_canTakeDamage = true;
 
     public static Action<float> OnHealthChange;
+    public static Action OnDeath;
 
     private void Awake()
     {
@@ -150,9 +151,10 @@ public class PlayerBattleController : MonoBehaviour
 
     private void PlayerDeath()
     {
-        m_anim.SetBool("dead", true);
+        //m_anim.SetBool("dead", true);
         m_anim.SetBool("move", false);
         m_rb.velocity = Vector2.zero;
+        OnDeath?.Invoke();
     }
 
     //player cannot take more damage for the specified duration upon taking damage

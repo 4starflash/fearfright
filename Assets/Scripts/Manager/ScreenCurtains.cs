@@ -34,5 +34,6 @@ public class ScreenCurtains : MonoBehaviour
         }
 
         curtain.fillAmount = 0f;
+        m_curtainObject.SetActive(false);
     }
 }

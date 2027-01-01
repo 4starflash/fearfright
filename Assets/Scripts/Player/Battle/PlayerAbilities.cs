@@ -52,6 +52,11 @@ public class PlayerAbilities : MonoBehaviour
                 SelectAbility();
             }
         }
+
+        if(m_playerData.currentState == PlayerState.Talking)
+        {
+            HideAbilityOptions();
+        }
     }
 
     // Show ability UI
