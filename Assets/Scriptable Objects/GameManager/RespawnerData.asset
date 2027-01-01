@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_currentState: 0
   m_currentPlayerPos: {x: 38.63531, y: -3.181892, z: 0}
-  m_preBossPlayerPos: {x: -12.311354, y: -3.181892, z: 0}
+  m_preBossPlayerPos: {x: -12.599962, y: -3.181892, z: 0}

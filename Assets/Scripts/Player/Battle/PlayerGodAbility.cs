@@ -20,6 +20,8 @@ public class PlayerGodAbility : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
+
         m_timer += Time.deltaTime;
 
         while(m_timer > m_interval)

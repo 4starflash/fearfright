@@ -26,6 +26,7 @@ public class DialogueController : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
         if (Input.GetKeyDown(KeyCode.Space))
         {
             EndDialogue();

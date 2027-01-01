@@ -52,7 +52,9 @@ public class PlayerSchoolController : MonoBehaviour
 
     private void Update()
     {
-        if(m_playerData.currentState == PlayerSchoolState.InCutscene)
+        if (Time.timeScale == 0f) return;
+
+        if (m_playerData.currentState == PlayerSchoolState.InCutscene)
         {
             if (Input.GetKeyDown(KeyCode.Space))
             {

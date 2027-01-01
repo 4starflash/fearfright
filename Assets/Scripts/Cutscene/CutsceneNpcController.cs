@@ -9,6 +9,7 @@ public class CutsceneNpcController : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
         if (m_nearPlayer)
         {
             if (Input.GetKeyDown(KeyCode.Z))

@@ -61,6 +61,7 @@ public class PlayerBattleController : MonoBehaviour
             m_movementInput.y = Input.GetAxisRaw("Vertical");
             m_movementInput = m_movementInput.normalized;
 
+            if (Time.timeScale == 0f) return;
             // Flip player when turning
             if (m_movementInput.x > 0 && m_flipped)
             {

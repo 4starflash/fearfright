@@ -34,7 +34,8 @@ public class PlayerAbilities : MonoBehaviour
 
     private void Update()
     {
-        if(m_playerData.currentState == PlayerState.Combat)
+        if (Time.timeScale == 0f) return;
+        if (m_playerData.currentState == PlayerState.Combat)
         {
             if (Input.GetKeyDown(KeyCode.X))
             {
