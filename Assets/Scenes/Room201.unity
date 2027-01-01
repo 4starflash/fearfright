@@ -4240,7 +4240,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &994460552
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4275,7 +4275,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6212,6 +6212,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2030274223}
   - component: {fileID: 2030274222}
+  - component: {fileID: 2030274224}
   m_Layer: 0
   m_Name: NpcManager
   m_TagString: Untagged
@@ -6266,6 +6267,23 @@ Transform:
   - {fileID: 918748764}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2030274224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2030274221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 084edd25d9c9f0743ad042d89e7aebfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_loadingScreenImages:
+  - {fileID: 21300000, guid: 3af7cd0db5d896a4c9a84e30be0ecb3d, type: 3}
+  - {fileID: 21300000, guid: 2ce9622eb03ea7243a03240b9016f5a5, type: 3}
+  - {fileID: 21300000, guid: 74287f89c9aad704fa248278aafa826c, type: 3}
+  m_loadingScreen: {fileID: 994460553}
 --- !u!1 &2074030143
 GameObject:
   m_ObjectHideFlags: 0
