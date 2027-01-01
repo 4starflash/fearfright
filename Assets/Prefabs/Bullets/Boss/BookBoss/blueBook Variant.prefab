@@ -61,6 +61,10 @@ PrefabInstance:
       value: blueBook Variant
       objectReference: {fileID: 0}
     - target: {fileID: 4871777499195204836, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
+      propertyPath: m_destroyVfx
+      value: 
+      objectReference: {fileID: 4448571381583522844, guid: ddd4686a9ad6a374dbb4baac93950e5f, type: 3}
+    - target: {fileID: 4871777499195204836, guid: c3642ac558aaa94479bbcd5dfd5e97fc, type: 3}
       propertyPath: m_bulletSpeed
       value: 6
       objectReference: {fileID: 0}

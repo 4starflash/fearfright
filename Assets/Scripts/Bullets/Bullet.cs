@@ -1,11 +1,11 @@
 using UnityEngine;
 using System;
-using Unity.IO.LowLevel.Unsafe;
 
 public class Bullet : MonoBehaviour
 {
     [Header("Bullet Components")]
     [SerializeField] protected Rigidbody2D m_rb;
+    [SerializeField] private GameObject m_destroyVfx;
 
     [Header("Bullet Settings")]
     [SerializeField] protected bool m_constantSpeed;
@@ -55,6 +55,11 @@ public class Bullet : MonoBehaviour
     public void DestroyBullet()
     {
         Destroy(gameObject);
+        if(m_destroyVfx != null)
+        {
+            Quaternion randomRotation = Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(0f, 360f));
+            Instantiate(m_destroyVfx, transform.position, randomRotation);
+        }
     }
 
 }

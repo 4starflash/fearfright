@@ -27,6 +27,11 @@ public abstract class BossController : MonoBehaviour
     {
         SetCurrentState(BossState.Talking);
         m_bossData.currentHealth = m_bossData.maxHealth;
+
+        int playerLayer = LayerMask.NameToLayer("Player");
+        int enemyLayer = LayerMask.NameToLayer("Npc");
+
+        Physics2D.IgnoreLayerCollision(playerLayer, enemyLayer, true);
     }
     private void OnEnable()
     {

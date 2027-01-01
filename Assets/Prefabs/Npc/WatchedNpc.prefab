@@ -195,7 +195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fd68ab9ff74ba24b82f7d85122f0371, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_npcData: {fileID: 11400000, guid: 0613778094c208b4f87c47c9baafd6e2, type: 2}
+  m_npcData: {fileID: 11400000, guid: e4300b1f37bae7942971143a19859652, type: 2}
 --- !u!61 &971973085507999297
 BoxCollider2D:
   m_ObjectHideFlags: 0

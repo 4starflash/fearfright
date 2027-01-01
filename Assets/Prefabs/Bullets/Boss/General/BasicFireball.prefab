@@ -163,6 +163,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_rb: {fileID: 5644064118966563458}
+  m_destroyVfx: {fileID: 4448571381583522844, guid: ddd4686a9ad6a374dbb4baac93950e5f, type: 3}
   m_constantSpeed: 0
   m_bulletSpeed: 3
   m_bulletDuration: 3
