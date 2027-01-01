@@ -9,6 +9,7 @@ public abstract class BossController : MonoBehaviour
     [SerializeField] protected BossData m_bossData;
     [SerializeField] protected Animator m_anim;
     [SerializeField] protected Rigidbody2D m_rb;
+    [SerializeField] private BossMagicRing m_magicRing;
 
     [Header("Boss References")]
     [SerializeField] protected Transform m_target;
@@ -90,6 +91,8 @@ public abstract class BossController : MonoBehaviour
 
     protected virtual void ActivateShooter(int targetIndex)
     {
+        m_magicRing.StartAccelerate();
+
         for (int i = 0; i < m_bossShooter.Length; i++)
         {
             if (m_bossShooter[i] != null)
