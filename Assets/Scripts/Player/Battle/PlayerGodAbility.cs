@@ -5,10 +5,13 @@ using UnityEngine;
 public class PlayerGodAbility : MonoBehaviour
 {
     [SerializeField] private PlayerBattleData m_playerData;
-    public static Action<float> OnGodEnergyChange;
+    [SerializeField] private GameObject m_godBullet;
+    [SerializeField] private Transform m_firepoint;
     private float m_currentRatio;
     private float m_timer = 0f;
     private const float m_interval = 1f;
+
+    public static Action<float> OnGodEnergyChange;
 
     private void Start()
     {
@@ -54,5 +57,6 @@ public class PlayerGodAbility : MonoBehaviour
     private void FireGod()
     {
         UpdateGodEnergy(-m_playerData.maxGodEnergy);
+        Instantiate(m_godBullet, m_firepoint.position, Quaternion.identity);
     }
 }

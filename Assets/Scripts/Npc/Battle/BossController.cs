@@ -18,6 +18,7 @@ public abstract class BossController : MonoBehaviour
 
     protected float m_currentHealthRatio;
 
+    public static Action<float> OnHealthChange;
     public static Action<StageState> OnDialoguePartTwo;
     public static Action<StageState> OnBossDead;
     public static Action OnPhaseChange;
@@ -75,7 +76,7 @@ public abstract class BossController : MonoBehaviour
         }
 
         m_currentHealthRatio = m_bossData.currentHealth / m_bossData.maxHealth;
-        //OnHealthChange?.Invoke(m_currentHealthRatio);
+        OnHealthChange?.Invoke(m_currentHealthRatio);
         if (m_bossData.currentHealth <= 0 && m_bossData.currentState != BossState.Dead)
         {
             SetCurrentState(BossState.Dead);
@@ -107,9 +108,14 @@ public abstract class BossController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collider)
     {
-        if (collider.gameObject.CompareTag("PlayerBullet"))
+        if (collider.gameObject.CompareTag("PlayerBullet") || collider.gameObject.CompareTag("GOD"))
         {
             UpdateHealth(1);
+        }
+
+        else if (collider.gameObject.CompareTag("PlayerAbility"))
+        {
+            UpdateHealth(10);
         }
     }
 }

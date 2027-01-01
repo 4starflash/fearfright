@@ -698,6 +698,7 @@ GameObject:
   - component: {fileID: 2921295455334220634}
   - component: {fileID: 8096617407325950698}
   - component: {fileID: 2426182928224796152}
+  - component: {fileID: 9133141324967898220}
   m_Layer: 0
   m_Name: BookBoss
   m_TagString: Enemy
@@ -715,7 +716,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.03, y: 3.15, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5836472515842782831}
@@ -766,7 +767,7 @@ SpriteRenderer:
   m_SortingLayerID: -1369446601
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: -769228853, guid: 73cfaa0bc463631479f6e71440fb9568, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -837,7 +838,7 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 4, y: 3}
   m_Direction: 0
 --- !u!114 &2426182928224796152
 MonoBehaviour:
@@ -851,7 +852,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8280f39f88babcd4980eae5a5ede9e2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_bossData: {fileID: 11400000, guid: 50793bfeb26822d48a22befbc5a44ea2, type: 2}
+  m_bossData: {fileID: 11400000, guid: 2376404469d813c4cbdac00533bf1c45, type: 2}
   m_anim: {fileID: 0}
   m_rb: {fileID: 2921295455334220634}
   m_target: {fileID: 0}
@@ -866,3 +867,24 @@ MonoBehaviour:
   - 0.6
   - 0.4
   - 0.2
+--- !u!95 &9133141324967898220
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8687117431369285142}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f268c7eee0ab8cf4dbd555a802a265ff, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

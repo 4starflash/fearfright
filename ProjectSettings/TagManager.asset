@@ -15,6 +15,7 @@ TagManager:
   - EnterDoor
   - ExitDoor
   - CutsceneNpc
+  - GOD
   layers:
   - Default
   - TransparentFX

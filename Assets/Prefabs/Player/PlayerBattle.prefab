@@ -447,6 +447,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_playerData: {fileID: 11400000, guid: 42ceca6282e03684fac196ea453b976e, type: 2}
+  m_godBullet: {fileID: 7763733887977969404, guid: 440f023438c77b4489522e5b522d9e6c, type: 3}
+  m_firepoint: {fileID: 5509225022323569191}
 --- !u!95 &1744242647394934990
 Animator:
   serializedVersion: 5

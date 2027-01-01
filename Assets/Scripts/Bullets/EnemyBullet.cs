@@ -38,7 +38,7 @@ public class EnemyBullet : Bullet
 
     protected override void OnTriggerEnter2D(Collider2D collider)
     {
-        if (collider.gameObject.CompareTag("Border") || collider.gameObject.CompareTag("Player") || collider.gameObject.CompareTag("PlayerAbility"))
+        if (collider.gameObject.CompareTag("Border") || collider.gameObject.CompareTag("Player") || collider.gameObject.CompareTag("PlayerAbility") || collider.gameObject.CompareTag("GOD"))
         {
             DestroyBullet();
         }
