@@ -5941,12 +5941,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2057526998}
     - target: {fileID: 6558968334659513790, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
+      propertyPath: m_normalSpeedInner
+      value: -120
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558968334659513790, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
       propertyPath: m_accelerateDurtion
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6558968334659513790, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
-      propertyPath: m_rotationSpeedOuter
-      value: 100
+      propertyPath: m_acceleratedSpeedInner
+      value: -600
+      objectReference: {fileID: 0}
+    - target: {fileID: 6558968334659513790, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
+      propertyPath: m_acceleratedSpeedOuter
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: 7001464473616468359, guid: d2a944d6bbf0dd149a4754149b655dea, type: 3}
       propertyPath: m_LocalPosition.x

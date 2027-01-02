@@ -1024,6 +1024,7 @@ MonoBehaviour:
   m_bossData: {fileID: 11400000, guid: 2376404469d813c4cbdac00533bf1c45, type: 2}
   m_anim: {fileID: 0}
   m_rb: {fileID: 2921295455334220634}
+  m_magicRing: {fileID: 6558968334659513790}
   m_target: {fileID: 0}
   m_bossShooter:
   - {fileID: 3555516712588134885}
@@ -1105,5 +1106,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_outerRing: {fileID: 7628538810200606618}
   m_innerRing: {fileID: 6263220891858980054}
-  m_rotationSpeedOuter: 100
-  m_rotationSpeedInner: -120
+  m_normalSpeedOuter: 100
+  m_normalSpeedInner: -120
+  m_acceleratedSpeedOuter: 800
+  m_acceleratedSpeedInner: -600
+  m_accelerateDurtion: 1

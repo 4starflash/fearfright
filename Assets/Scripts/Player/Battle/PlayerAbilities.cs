@@ -9,6 +9,7 @@ public class PlayerAbilities : MonoBehaviour
     [SerializeField] private PlayerBattleData m_playerData;
     [SerializeField] private GameObject[] m_abilityOptions = new GameObject[4];
     [SerializeField] private SpriteRenderer[] m_abilitySprite = new SpriteRenderer[4];
+    [SerializeField] private GameObject m_magicRing;
 
     [Header("Ability Prefabs - test purposes")]
     [SerializeField] private GameObject m_abilityPrefab;
@@ -30,6 +31,7 @@ public class PlayerAbilities : MonoBehaviour
                 m_abilitySprite[i].color = new Color(c.r, c.g, c.b, 0.2f);
             }
         }
+        m_magicRing.SetActive(false);
     }
 
     private void Update()
@@ -62,6 +64,7 @@ public class PlayerAbilities : MonoBehaviour
     // Show ability UI
     private void ShowAbilityOptions()
     {
+        m_magicRing.SetActive(true);
         for (int i = 0; i < m_abilityOptions.Length; i++)
             m_abilityOptions[i].SetActive(true);
     }
@@ -69,6 +72,7 @@ public class PlayerAbilities : MonoBehaviour
     // Hide ability UI
     private void HideAbilityOptions()
     {
+        m_magicRing.SetActive(false);
         for (int i = 0; i < m_abilityOptions.Length; i++)
             m_abilityOptions[i].SetActive(false);
     }
