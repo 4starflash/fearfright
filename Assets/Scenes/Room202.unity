@@ -1799,7 +1799,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7868378591217174671, guid: 147fa30b6b37d9e499466f7275afdba7, type: 3}
       propertyPath: m_SortingOrder
-      value: 2
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3088,7 +3088,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
-  m_ApplyToSortingLayers: 2fbea3bd0000000057e322a537e75fae7f4d793ac3c4e299ef30253425d32b872dd14ff0fbd37082
+  m_ApplyToSortingLayers: 2fbea3bd0000000057e322a50dda391337e75fae7f4d793ac3c4e299ef30253425d32b872dd14ff0fbd37082
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -4502,7 +4502,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3574437210463989235, guid: 2bdc153ed71ac07499028532c1f58531, type: 3}
       propertyPath: m_SortingOrder
-      value: 2
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 3962932562894783406, guid: 2bdc153ed71ac07499028532c1f58531, type: 3}
       propertyPath: m_LocalPosition.x

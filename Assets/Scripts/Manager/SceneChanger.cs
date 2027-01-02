@@ -10,6 +10,9 @@ public class SceneChanger : MonoBehaviour
     [SerializeField] private Image m_progressBar;
     [SerializeField] private GameObject m_promptText;
 
+    [Header("Use if Main Menu")]
+    [SerializeField] private RespawnerData m_respawnerData;
+
     public void LoadSceneByName(string sceneName)
     {
         StartCoroutine(LoadSceneRoutine(sceneName));
@@ -23,6 +26,8 @@ public class SceneChanger : MonoBehaviour
 
     public void LoadFromMainMenu()
     {
+        GameManager.Instance.SetCurrentState(GameState.NoBossesDefeated); // resets game back to beginning
+        m_respawnerData.currentState = RespawnerState.Entering;
         StartCoroutine(LoadSceneRoutine("Room201"));
     }
 

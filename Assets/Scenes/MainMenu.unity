@@ -238,6 +238,7 @@ MonoBehaviour:
   m_loadingScreen: {fileID: 156983622}
   m_progressBar: {fileID: 1173901172}
   m_promptText: {fileID: 203501259}
+  m_respawnerData: {fileID: 11400000, guid: f021f3d21541aa040a2c1c7b42f482c7, type: 2}
 --- !u!4 &144526412
 Transform:
   m_ObjectHideFlags: 0
@@ -622,7 +623,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &1001979809
 SpriteRenderer:
   m_ObjectHideFlags: 0

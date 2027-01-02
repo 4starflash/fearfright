@@ -59,6 +59,9 @@ TagManager:
   - name: PlayerBullet
     uniqueID: 2770527063
     locked: 0
+  - name: BackgroundNpc
+    uniqueID: 322558477
+    locked: 0
   - name: Boss
     uniqueID: 2925520695
     locked: 0
